@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="AlignFlow" />
   <title>AlignFlow — Postür & Omurga Hizalama</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Material Symbols Outlined -->
+  <!-- Google Fonts: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, JetBrains Mono & Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -89,13 +89,13 @@
             "space-xl": "2rem"
           },
           fontFamily: {
-            "sans": ["Plus Jakarta Sans", "system-ui", "sans-serif"],
-            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
-            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-            "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
-            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
-            "body-md": ["Plus Jakarta Sans", "sans-serif"],
-            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "sans": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "system-ui", "sans-serif"],
+            "headline-lg": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
+            "headline-md": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
+            "headline-sm": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
+            "body-lg": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
+            "body-md": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
+            "body-sm": [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "sans-serif"],
             "metric-display": ["JetBrains Mono", "monospace"],
             "label-numeric": ["JetBrains Mono", "monospace"]
           },
@@ -122,7 +122,7 @@
         padding: 0;
         background-color: #efeeea;
         color: #1b1c1a;
-        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', system-ui, sans-serif;
         -webkit-tap-highlight-color: transparent;
       }
       body {
@@ -170,6 +170,16 @@
       animation: vectorPulse 2s ease-in-out infinite;
     }
   </style>
+<style id="custom-readability-override">
+  body, button, input, p, span, div, h1, h2, h3 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+  }
+  .font-metric-display, .font-label-numeric {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  }
+</style>
 </head>
 <body class="antialiased flex justify-center min-h-screen">
 
@@ -545,556 +555,186 @@
      * =========================================================================
      */
     function renderAnatomicalSketch(poseKey, stepIndex) {
-      const s = Number(stepIndex) % 4;
+      const k = String(poseKey || "").toLowerCase();
+      const s = Number(stepIndex || 0);
+      const skin = "#FAF8F3";
+      const ink = "#2A2F2D";
+      const muscle = "#C85A32";
+      const align = "#2A6353";
+      const guide = "#D4D0C5";
 
-      const gridBase = `
-        <g opacity="0.22">
-          <line x1="30" y1="55" x2="310" y2="55" stroke="#C0C8C5" stroke-width="0.8" />
-          <line x1="30" y1="115" x2="310" y2="115" stroke="#C0C8C5" stroke-width="0.8" />
-          <line x1="30" y1="175" x2="310" y2="175" stroke="#C0C8C5" stroke-width="0.8" />
-        </g>
+      const defs = `
+        <defs>
+          <marker id="ag" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="${align}" />
+          </marker>
+          <marker id="ac" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="${muscle}" />
+          </marker>
+        </defs>
       `;
 
-      // Helper for crisp dark-emerald arrowheads
-      const arrowHead = (x1, y1, x2, y2) => {
-        const angle = Math.atan2(y2 - y1, x2 - x1);
-        const len = 6.5;
-        const a1 = angle - Math.PI / 6;
-        const a2 = angle + Math.PI / 6;
-        const p1x = (x2 - len * Math.cos(a1)).toFixed(1);
-        const p1y = (y2 - len * Math.sin(a1)).toFixed(1);
-        const p2x = (x2 - len * Math.cos(a2)).toFixed(1);
-        const p2y = (y2 - len * Math.sin(a2)).toFixed(1);
-        return `<polyline points="${p1x},${p1y} ${x2},${y2} ${p2x},${p2y}" fill="none" stroke="#0E5647" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />`;
-      };
-
-      let bodySVG = '';
-
-      switch (poseKey) {
-        // ---------------------------------------------------------------------
-        // 1. 90/90 NEFES & PELVİK TİLT
-        // ---------------------------------------------------------------------
-        case 'breathing_90_90': {
-          const lumbarY = s >= 2 ? 176 : 168;
-          const ribY = s === 1 ? 140 : s >= 2 ? 151 : 146;
-          bodySVG = `
-            <!-- Floor & Wall -->
-            <line x1="25" y1="178" x2="275" y2="178" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <line x1="275" y1="35" x2="275" y2="178" stroke="#E3E2DF" stroke-width="2.5" stroke-dasharray="4 4" />
-            <!-- Head -->
-            <circle cx="62" cy="162" r="14" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <path d="M76 166 C84 169 92 168 98 166" stroke="#3F4945" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Torso -->
-            <path d="M98 154 Q138 ${ribY} 176 ${lumbarY - 8} L204 ${lumbarY} L204 176 Q150 ${lumbarY + 2} 98 175 Z"
-                  fill="${s >= 2 ? '#92D3BF' : '#FAF9F5'}" fill-opacity="${s >= 2 ? '0.38' : '1'}" stroke="#3F4945" stroke-width="1.8" stroke-linejoin="round" />
-            <!-- 90/90 Legs on Wall -->
-            <path d="M204 162 L226 105 L273 105" fill="none" stroke="#3F4945" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M204 162 L226 105 L273 105" fill="none" stroke="#FAF9F5" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="273" y1="105" x2="273" y2="90" stroke="#3F4945" stroke-width="4" stroke-linecap="round" />
-            <!-- Hands on Ribs -->
-            <path d="M108 158 L128 140 L150 ${ribY + 4}" fill="none" stroke="#3F4945" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="151" cy="${ribY + 4}" r="3.2" fill="#0E5647" />
-            ${s === 0 ? `
-              <path d="M164 176 Q182 167 198 176" stroke="#0E5647" stroke-width="1.5" stroke-dasharray="3 2" fill="none" />
-              <text x="115" y="122" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">90° KALÇA • 90° DİZ</text>
-            ` : ''}
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="142" y1="136" x2="142" y2="112" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(142, 136, 142, 112)}
-                <line x1="164" y1="138" x2="170" y2="115" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(164, 138, 170, 115)}
-              </g>
-              <text x="108" y="102" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">360° KABURGA GENİŞLEMESİ</text>
-            ` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <line x1="145" y1="122" x2="145" y2="146" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(145, 122, 145, 146)}
-                <line x1="184" y1="152" x2="184" y2="174" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(184, 152, 184, 174)}
-                <path d="M214 146 A16 16 0 0 0 194 145" fill="none" stroke="#0E5647" stroke-width="1.7" />
-                ${arrowHead(204, 143, 194, 145)}
-              </g>
-              <text x="105" y="108" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">BEL YERE MÜHÜRLENİR</text>
-            ` : ''}
-            ${s === 3 ? `
-              <line x1="98" y1="176" x2="206" y2="176" stroke="#0E5647" stroke-width="3" stroke-linecap="round" />
-              <text x="108" y="114" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">✓ NÖTR PELVİS KİLİDİ (2 SN)</text>
-            ` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 2. KALÇA FLEKSÖRÜ ESNETME (HALF-KNEELING)
-        // ---------------------------------------------------------------------
-        case 'hip_flexor_stretch': {
-          const shift = s >= 2 ? 16 : 0;
-          bodySVG = `
-            <line x1="40" y1="196" x2="300" y2="196" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Back Leg -->
-            <path d="M95 192 L145 192 L${154 + shift} 138" fill="none" stroke="#3F4945" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M95 192 L145 192 L${154 + shift} 138" fill="none" stroke="#FAF9F5" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Front Leg -->
-            <path d="M${158 + shift} 138 L${216 + shift} 138 L${216 + shift} 192" fill="none" stroke="#3F4945" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M${158 + shift} 138 L${216 + shift} 138 L${216 + shift} 192" fill="none" stroke="#FAF9F5" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Torso -->
-            <rect x="${145 + shift}" y="76" width="22" height="62" rx="10" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <!-- Head -->
-            <circle cx="${156 + shift}" cy="58" r="13" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <!-- Psoas Muscle Highlight -->
-            ${s >= 2 ? `<ellipse cx="${154 + shift}" cy="148" rx="7" ry="16" transform="rotate(-14 ${154 + shift} 148)" fill="#92D3BF" fill-opacity="0.45" stroke="#2E6F5E" stroke-width="1.3" />` : ''}
-            <!-- Arm -->
-            ${s === 3 ? `
-              <line x1="${156 + shift}" y1="84" x2="${156 + shift}" y2="32" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" />
-              <line x1="${156 + shift}" y1="84" x2="${156 + shift}" y2="32" stroke="#92D3BF" stroke-width="2.5" stroke-linecap="round" />
-              <g class="vector-cue-pulse">
-                <line x1="${172 + shift}" y1="54" x2="${172 + shift}" y2="28" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(172 + shift, 54, 172 + shift, 28)}
-              </g>
-              <text x="${182 + shift}" y="44" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">PSOAS TAM UZAMA</text>
-            ` : `
-              <path d="M${156 + shift} 86 L${168 + shift} 110 L${158 + shift} 130" fill="none" stroke="#3F4945" stroke-width="2" stroke-linecap="round" />
-            `}
-            ${s === 0 ? `
-              <line x1="156" y1="38" x2="156" y2="192" stroke="#C0C8C5" stroke-width="1.3" stroke-dasharray="4 3" />
-              <text x="176" y="64" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">90° / 90° BAŞLANGIÇ</text>
-            ` : ''}
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <path d="M134 140 A18 18 0 0 0 168 144" fill="none" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(156, 146, 168, 144)}
-              </g>
-              <text x="178" y="88" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">PELVİK TİLT + KALÇA SIK</text>
-            ` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <line x1="184" y1="104" x2="216" y2="104" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(184, 104, 216, 104)}
-              </g>
-              <text x="222" y="107" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">+4 CM ÖNE</text>
-            ` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 3. KAPI EŞİĞİ GÖĞÜS ESNETME
-        // ---------------------------------------------------------------------
-        case 'doorway_pec_stretch': {
-          const elbowY = s === 3 ? 72 : 94;
-          const handY = s === 3 ? 42 : 60;
-          bodySVG = `
-            <!-- Door Frame -->
-            <rect x="92" y="24" width="9" height="184" fill="#E3E2DF" stroke="#3F4945" stroke-width="1.4" />
-            <rect x="239" y="24" width="9" height="184" fill="#E3E2DF" stroke="#3F4945" stroke-width="1.4" />
-            <line x1="82" y1="24" x2="258" y2="24" stroke="#3F4945" stroke-width="2" />
-            <!-- Head & Torso -->
-            <circle cx="170" cy="56" r="14" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <path d="M144 80 L196 80 L189 144 L151 144 Z" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" stroke-linejoin="round" />
-            <!-- Pectoral Fan Highlight -->
-            <path d="M147 83 L168 88 L168 108 L149 101 Z" fill="#92D3BF" fill-opacity="${s >= 2 ? '0.45' : '0.25'}" stroke="#2E6F5E" stroke-width="1.2" />
-            <path d="M193 83 L172 88 L172 108 L191 101 Z" fill="#92D3BF" fill-opacity="${s >= 2 ? '0.45' : '0.25'}" stroke="#2E6F5E" stroke-width="1.2" />
-            <!-- Legs -->
-            <line x1="160" y1="144" x2="156" y2="204" stroke="#3F4945" stroke-width="6" stroke-linecap="round" />
-            <line x1="180" y1="144" x2="184" y2="204" stroke="#3F4945" stroke-width="6" stroke-linecap="round" />
-            <!-- Arms on Jamb -->
-            <path d="M144 85 L101 ${elbowY} L101 ${handY}" fill="none" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M196 85 L239 ${elbowY} L239 ${handY}" fill="none" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            ${s === 0 ? `<text x="128" y="222" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">90° ÖN KOLLAR KASADA</text>` : ''}
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="136" y1="64" x2="136" y2="80" stroke="#0E5647" stroke-width="1.7" />
-                ${arrowHead(136, 64, 136, 80)}
-                <line x1="204" y1="64" x2="204" y2="80" stroke="#0E5647" stroke-width="1.7" />
-                ${arrowHead(204, 64, 204, 80)}
-              </g>
-              <text x="116" y="222" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">OMUZLARI AŞAĞI BASTIR</text>
-            ` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <line x1="166" y1="95" x2="138" y2="90" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(166, 95, 138, 90)}
-                <line x1="174" y1="95" x2="202" y2="90" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(174, 95, 202, 90)}
-              </g>
-              <text x="116" y="222" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">KÖPRÜCÜK KEMİKLERİ AÇILIR</text>
-            ` : ''}
-            ${s === 3 ? `
-              <g class="vector-cue-pulse">
-                <line x1="166" y1="95" x2="136" y2="78" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(166, 95, 136, 78)}
-                <line x1="174" y1="95" x2="204" y2="78" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(174, 95, 204, 78)}
-              </g>
-              <text x="114" y="222" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">120° YÜKSEK AÇI (PEC MINOR)</text>
-            ` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 4. DEAD BUG (AKTİF CORE)
-        // ---------------------------------------------------------------------
-        case 'dead_bug': {
-          const sideA = s === 2;
-          const sideB = s === 3;
-          bodySVG = `
-            <line x1="30" y1="184" x2="310" y2="184" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="80" cy="166" r="14" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <rect x="96" y="158" width="110" height="22" rx="10" fill="#92D3BF" fill-opacity="0.35" stroke="#3F4945" stroke-width="1.8" />
-            <!-- Lumbar Seal Line -->
-            <line x1="138" y1="181" x2="202" y2="181" stroke="#0E5647" stroke-width="3" stroke-linecap="round" />
-            <!-- Near Arm -->
-            ${sideA ? `
-              <line x1="112" y1="162" x2="52" y2="168" stroke="#0E5647" stroke-width="5.5" stroke-linecap="round" />
-              <path d="M108 106 A56 56 0 0 0 56 158" fill="none" stroke="#0E5647" stroke-width="1.6" stroke-dasharray="2 3" />
-              ${arrowHead(62, 148, 56, 158)}
-            ` : `
-              <line x1="112" y1="162" x2="112" y2="100" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" />
-            `}
-            <!-- Far Arm -->
-            ${sideB ? `
-              <line x1="118" y1="162" x2="54" y2="166" stroke="#0E5647" stroke-width="5" stroke-linecap="round" />
-            ` : `
-              <line x1="119" y1="162" x2="122" y2="104" stroke="#58605E" stroke-width="4.5" stroke-linecap="round" />
-            `}
-            <!-- Near Leg -->
-            ${sideB ? `
-              <line x1="202" y1="166" x2="292" y2="166" stroke="#0E5647" stroke-width="6.5" stroke-linecap="round" />
-            ` : `
-              <path d="M202 166 L202 114 L256 114" fill="none" stroke="#3F4945" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            `}
-            <!-- Far Leg -->
-            ${sideA ? `
-              <line x1="202" y1="168" x2="294" y2="168" stroke="#0E5647" stroke-width="6" stroke-linecap="round" />
-              <path d="M250 118 A55 55 0 0 1 290 158" fill="none" stroke="#0E5647" stroke-width="1.6" stroke-dasharray="2 3" />
-              ${arrowHead(285, 148, 290, 158)}
-            ` : `
-              <path d="M206 166 L209 118 L260 118" fill="none" stroke="#58605E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            `}
-            ${s === 0 ? `<text x="112" y="76" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">90° MASA POZİSYONU</text>` : ''}
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="168" y1="130" x2="168" y2="154" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(168, 130, 168, 154)}
-              </g>
-              <text x="104" y="76" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">BEL BOŞLUĞUNU YERE MÜHÜRLE</text>
-            ` : ''}
-            ${s === 2 ? `<text x="102" y="76" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">SAĞ KOL + SOL BACAK UZAMA</text>` : ''}
-            ${s === 3 ? `<text x="102" y="76" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">SOL KOL + SAĞ BACAK UZAMA</text>` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 5. WALL ANGEL & CHIN TUCK (STITCH REFERANS ÇİZİMİ İLE UYUMLU)
-        // ---------------------------------------------------------------------
-        case 'wall_angel_chin_tuck': {
-          const armsUp = s >= 2;
-          const headY = s >= 1 ? 50 : 54;
-          bodySVG = `
-            <line x1="80" y1="20" x2="80" y2="230" stroke="#E3E2DF" stroke-dasharray="4 4" stroke-width="2" />
-            <line x1="260" y1="20" x2="260" y2="230" stroke="#E3E2DF" stroke-dasharray="4 4" stroke-width="2" />
-            <g stroke="#3F4945" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
-              <ellipse cx="170" cy="${headY}" rx="14" ry="17" fill="#FAF9F5" />
-              <path d="M165 68 C166 74 167 78 170 82" />
-              <path d="M175 68 C174 74 173 78 170 82" />
-              <path d="M152 88 L146 138 C146 150 154 158 170 158 C186 158 194 150 194 138 L188 88 Z" fill="#FAF9F5" />
-              <!-- Scapula Highlight -->
-              <path d="M156 94 C163 100 177 100 184 94 C180 114 160 114 156 94 Z" fill="#92D3BF" fill-opacity="${s >= 1 ? '0.45' : '0.25'}" stroke="#2E6F5E" stroke-width="1.2" />
-              ${armsUp ? `
-                <!-- Y Position -->
-                <path d="M152 90 L132 68 L124 38" fill="none" stroke="#0E5647" stroke-width="2.2" />
-                <path d="M188 90 L208 68 L216 38" fill="none" stroke="#0E5647" stroke-width="2.2" />
-              ` : `
-                <!-- W Position -->
-                <path d="M152 90 L128 116 C124 120 116 116 116 108 L114 74" fill="none" />
-                <path d="M188 90 L212 116 C216 120 224 116 224 108 L226 74" fill="none" />
-              `}
-              <!-- Legs -->
-              <path d="M161 158 L158 214 L152 216" />
-              <path d="M179 158 L182 214 L188 216" />
-            </g>
-            <!-- Directional Force Vectors -->
-            <g stroke="#0E5647" stroke-linecap="round" stroke-width="1.6" class="vector-cue-pulse">
-              ${s >= 1 ? `
-                <path d="M170 48 L170 38" stroke-dasharray="2 2" />
-                <polyline fill="none" points="167,41 170,37 173,41" />
-                <line x1="138" x2="152" y1="104" y2="104" />
-                <polyline fill="none" points="148,100 152,104 148,108" />
-                <line x1="202" x2="188" y1="104" y2="104" />
-                <polyline fill="none" points="192,100 188,104 192,108" />
-              ` : ''}
-              ${s >= 2 ? `
-                <path d="M106 82 C104 68 110 52 118 42" stroke-dasharray="2 3" fill="none" />
-                <polyline fill="none" points="112,40 120,40 120,48" />
-                <path d="M234 82 C236 68 230 52 222 42" stroke-dasharray="2 3" fill="none" />
-                <polyline fill="none" points="228,40 220,40 220,48" />
-              ` : ''}
-            </g>
-            <text fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" x="96" y="126">W</text>
-            <text fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" x="126" y="34">Y</text>
-            <text fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" x="210" y="34">Y</text>
-            <text fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" x="238" y="126">W</text>
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 6. YÜZÜSTÜ Y-T-W KALDIRIŞ
-        // ---------------------------------------------------------------------
-        case 'prone_ytw': {
-          const chestY = s >= 1 ? 142 : 152;
-          bodySVG = `
-            <line x1="25" y1="176" x2="315" y2="176" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <rect x="235" y="170" width="24" height="6" rx="2" fill="#E3E2DF" />
-            <path d="M40 168 L134 164" stroke="#3F4945" stroke-width="9" stroke-linecap="round" />
-            <path d="M40 168 L134 164" stroke="#FAF9F5" stroke-width="5.6" stroke-linecap="round" />
-            <path d="M134 158 Q182 ${chestY} 230 ${chestY + 2} L230 172 L134 172 Z"
-                  fill="${s >= 1 ? '#92D3BF' : '#FAF9F5'}" fill-opacity="${s >= 1 ? '0.4' : '1'}" stroke="#3F4945" stroke-width="1.8" stroke-linejoin="round" />
-            <circle cx="247" cy="${chestY + 12}" r="12" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            ${s === 0 ? `
-              <line x1="220" y1="166" x2="292" y2="170" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" />
-              <text x="108" y="108" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">ALIN HAVLUDA • BOYUN NÖTR</text>
-            ` : ''}
-            ${s === 1 ? `
-              <line x1="220" y1="148" x2="298" y2="122" stroke="#0E5647" stroke-width="5.5" stroke-linecap="round" />
-              <g class="vector-cue-pulse">
-                <line x1="286" y1="144" x2="286" y2="118" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(286, 144, 286, 118)}
-              </g>
-              <text x="104" y="96" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">1. HARF "Y" (45° YUKARI)</text>
-            ` : ''}
-            ${s === 2 ? `
-              <line x1="208" y1="148" x2="208" y2="116" stroke="#0E5647" stroke-width="6.5" stroke-linecap="round" />
-              <g class="vector-cue-pulse">
-                <line x1="192" y1="134" x2="192" y2="110" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(192, 134, 192, 110)}
-              </g>
-              <text x="104" y="96" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2. HARF "T" (90° YANLAR)</text>
-            ` : ''}
-            ${s === 3 ? `
-              <path d="M214 148 L188 130 L216 120" fill="none" stroke="#0E5647" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-              <g class="vector-cue-pulse">
-                <line x1="180" y1="132" x2="156" y2="138" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(180, 132, 156, 138)}
-              </g>
-              <text x="98" y="96" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">3. HARF "W" (KÜREK SIKIŞTIR)</text>
-            ` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 7. OTURARAK CHIN TUCK (MASA BAŞI)
-        // ---------------------------------------------------------------------
-        case 'seated_chin_tuck': {
-          const headX = s === 0 || s === 3 ? 168 : 154;
-          bodySVG = `
-            <!-- Chair -->
-            <path d="M126 95 L126 154 L182 154 M154 154 L154 202 M136 202 L172 202" fill="none" stroke="#C0C8C5" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Seated Body Side Profile -->
-            <path d="M154 148 L198 148 L198 198" fill="none" stroke="#3F4945" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M154 148 L198 148 L198 198" fill="none" stroke="#FAF9F5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            <rect x="144" y="86" width="20" height="62" rx="9" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <!-- Deep Neck Flexor Highlight -->
-            <rect x="${headX - 3}" y="72" width="7" height="16" rx="3" fill="#92D3BF" fill-opacity="0.55" stroke="#2E6F5E" stroke-width="1.1" />
-            <!-- Head -->
-            <circle cx="${headX}" cy="58" r="14" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <line x1="154" y1="32" x2="154" y2="150" stroke="#E3E2DF" stroke-width="1.4" stroke-dasharray="4 3" />
-            ${s === 0 ? `<text x="184" y="60" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">BAŞ ÖNDE EKSEN</text>` : ''}
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="186" y1="60" x2="168" y2="60" stroke="#0E5647" stroke-width="2" />
-                ${arrowHead(186, 60, 168, 60)}
-              </g>
-              <text x="188" y="63" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">YATAY GERİ ÇEK</text>
-            ` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <line x1="154" y1="40" x2="154" y2="20" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(154, 40, 154, 20)}
-              </g>
-              <text x="176" y="34" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">3 SN TEPE TUTUŞ</text>
-            ` : ''}
-            ${s === 3 ? `<text x="184" y="60" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">NÖTRAL EKSEN DÖNÜŞ</text>` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 8. OTURARAK TORASİK AÇILMA
-        // ---------------------------------------------------------------------
-        case 'seated_thoracic_open': {
-          const open = s === 1 || s === 2;
-          bodySVG = `
-            <rect x="135" y="144" width="70" height="8" rx="4" fill="#E3E2DF" />
-            <line x1="170" y1="152" x2="170" y2="204" stroke="#C0C8C5" stroke-width="3" />
-            <circle cx="170" cy="54" r="14" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <path d="M146 78 L194 78 L188 144 L152 144 Z" fill="${open ? '#92D3BF' : '#FAF9F5'}" fill-opacity="${open ? '0.35' : '1'}" stroke="#3F4945" stroke-width="1.8" />
-            <!-- Arms Behind Head -->
-            ${open ? `
-              <path d="M146 82 L112 68 L156 50" fill="none" stroke="#0E5647" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M194 82 L228 68 L184 50" fill="none" stroke="#0E5647" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <g class="vector-cue-pulse">
-                <line x1="128" y1="88" x2="104" y2="74" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(128, 88, 104, 74)}
-                <line x1="212" y1="88" x2="236" y2="74" stroke="#0E5647" stroke-width="1.7" stroke-dasharray="2 3" />
-                ${arrowHead(212, 88, 236, 74)}
-              </g>
-              <text x="108" y="30" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">GÖĞÜS KAFESİ TAVANA AÇILIR</text>
-            ` : `
-              <path d="M146 82 L134 62 L156 50" fill="none" stroke="#3F4945" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M194 82 L206 62 L184 50" fill="none" stroke="#3F4945" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="118" y="30" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">ELLER ENSEDE BAŞLANGIÇ</text>
-            `}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 9. AYAKTA PELVİK SIFIRLAMA
-        // ---------------------------------------------------------------------
-        case 'standing_pelvic_reset': {
-          const neutral = s >= 2;
-          bodySVG = `
-            <line x1="90" y1="204" x2="250" y2="204" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <line x1="170" y1="24" x2="170" y2="204" stroke="#C0C8C5" stroke-width="1.3" stroke-dasharray="4 3" />
-            <circle cx="170" cy="44" r="13" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <rect x="159" y="62" width="22" height="64" rx="10" fill="${neutral ? '#92D3BF' : '#FAF9F5'}" fill-opacity="${neutral ? '0.38' : '1'}" stroke="#3F4945" stroke-width="1.8" />
-            <line x1="170" y1="126" x2="170" y2="202" stroke="#3F4945" stroke-width="8" stroke-linecap="round" />
-            <line x1="170" y1="126" x2="170" y2="202" stroke="#FAF9F5" stroke-width="4.5" stroke-linecap="round" />
-            ${s === 0 ? `<text x="190" y="196" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">3 NOKTA AYAK BASIŞI</text>` : ''}
-            ${s === 1 ? `<text x="190" y="132" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">DİZLER YUMUŞAK</text>` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <path d="M146 122 A20 20 0 0 0 186 126" fill="none" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(174, 128, 186, 126)}
-              </g>
-              <text x="192" y="124" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">KEMER TOKASI YUKARI</text>
-            ` : ''}
-            ${s === 3 ? `
-              <g class="vector-cue-pulse">
-                <line x1="170" y1="26" x2="170" y2="12" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(170, 26, 170, 12)}
-              </g>
-              <text x="188" y="34" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">5 SN AKSİYEL UZAMA</text>
-            ` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 10. KEDİ-İNEK OMURGA AKIŞI
-        // ---------------------------------------------------------------------
-        case 'cat_cow': {
-          const spineCurve = s === 1 ? 82 : s === 2 ? 124 : 104;
-          bodySVG = `
-            <line x1="45" y1="184" x2="295" y2="184" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Hands & Knees -->
-            <line x1="216" y1="112" x2="216" y2="182" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" />
-            <path d="M112 112 L112 182 L82 182" fill="none" stroke="#3F4945" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Dynamic Spine Arch -->
-            <path d="M112 112 Q164 ${spineCurve} 216 112" fill="none" stroke="#0E5647" stroke-width="8" stroke-linecap="round" />
-            <path d="M112 112 Q164 ${spineCurve} 216 112" fill="none" stroke="#92D3BF" stroke-width="4" stroke-linecap="round" />
-            <!-- Head -->
-            <circle cx="238" cy="${s === 1 ? 124 : s === 2 ? 98 : 110}" r="12" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="164" y1="112" x2="164" y2="82" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(164, 112, 164, 82)}
-              </g>
-              <text x="116" y="70" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">KEDİ: SIRTI TAVANA İT</text>
-            ` : ''}
-            ${s === 2 ? `
-              <g class="vector-cue-pulse">
-                <line x1="164" y1="98" x2="164" y2="128" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(164, 98, 164, 128)}
-              </g>
-              <text x="112" y="70" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">İNEK: GÖĞSÜ KARŞIYA AÇ</text>
-            ` : ''}
-            ${s === 0 || s === 3 ? `<text x="116" y="70" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">NÖTRAL DÖRT AYAK OMURGA</text>` : ''}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 11. İĞNE İPLİK GEÇİRME (THREAD THE NEEDLE)
-        // ---------------------------------------------------------------------
-        case 'thread_the_needle': {
-          const threaded = s >= 1 && s <= 2;
-          bodySVG = `
-            <line x1="45" y1="184" x2="295" y2="184" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Knees / Hips -->
-            <path d="M110 118 L110 182 L80 182" fill="none" stroke="#3F4945" stroke-width="6.5" stroke-linecap="round" />
-            <!-- Upper Torso lowering on shoulder -->
-            <path d="M110 118 L${threaded ? 214 : 210} ${threaded ? 174 : 118}" stroke="#3F4945" stroke-width="9" stroke-linecap="round" />
-            <path d="M110 118 L${threaded ? 214 : 210} ${threaded ? 174 : 118}" stroke="#92D3BF" stroke-width="4.5" stroke-linecap="round" />
-            <circle cx="${threaded ? 228 : 228}" cy="${threaded ? 172 : 112}" r="12" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            ${threaded ? `
-              <!-- Threaded Arm sliding along floor -->
-              <line x1="205" y1="178" x2="282" y2="181" stroke="#0E5647" stroke-width="4.5" stroke-linecap="round" />
-              <g class="vector-cue-pulse">
-                <line x1="230" y1="164" x2="278" y2="164" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(230, 164, 278, 164)}
-              </g>
-              <text x="115" y="76" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">TORASİK ROTASYON • 60 SN</text>
-            ` : `
-              <line x1="210" y1="118" x2="210" y2="182" stroke="#3F4945" stroke-width="5.5" stroke-linecap="round" />
-              <text x="118" y="76" fill="#4D4C48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">KALÇA SABİT BAŞLANGIÇ</text>
-            `}
-          `;
-          break;
-        }
-
-        // ---------------------------------------------------------------------
-        // 12. SIRTÜSTÜ DİYAFRAM GEVŞEME
-        // ---------------------------------------------------------------------
-        case 'supine_diaphragm_relax':
-        default: {
-          const bellyY = s === 1 ? 142 : 152;
-          bodySVG = `
-            <line x1="30" y1="180" x2="310" y2="180" stroke="#E3E2DF" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="68" cy="164" r="13" fill="#FAF9F5" stroke="#3F4945" stroke-width="1.8" />
-            <path d="M84 156 Q142 ${bellyY} 200 158 L200 177 L84 177 Z"
-                  fill="#92D3BF" fill-opacity="0.35" stroke="#3F4945" stroke-width="1.8" />
-            <path d="M200 162 L236 122 L268 177" fill="none" stroke="#3F4945" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M200 162 L236 122 L268 177" fill="none" stroke="#FAF9F5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            ${s === 1 ? `
-              <g class="vector-cue-pulse">
-                <line x1="154" y1="140" x2="154" y2="114" stroke="#0E5647" stroke-width="1.8" />
-                ${arrowHead(154, 140, 154, 114)}
-              </g>
-              <text x="104" y="102" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">4 SN BURUNDAN KARIN NEFESİ</text>
-            ` : `
-              <g class="vector-cue-pulse">
-                <line x1="154" y1="122" x2="154" y2="146" stroke="#0E5647" stroke-width="1.8" stroke-dasharray="2 3" />
-                ${arrowHead(154, 122, 154, 146)}
-              </g>
-              <text x="104" y="102" fill="#0E5647" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">8 SN TAM GEVŞEME BOŞALTIMI</text>
-            `}
-          `;
-          break;
-        }
+      // A) SIRTÜSTÜ HAREKETLER: 90/90 Nefes, Pelvik Tilt, Dead Bug, Chin Tuck + Baş Kaldırma
+      if (k.includes("90") || k.includes("tilt") || k.includes("bug") || k.includes("supine") || k.includes("breathe") || k.includes("diaphragm")) {
+        const isBug = k.includes("bug");
+        const active = s >= 1;
+        const extended = isBug && s >= 2;
+        const headLift = k.includes("chin") && s >= 2;
+        return `<svg viewBox="0 0 340 215" class="w-full h-full max-w-[335px]">
+          ${defs}
+          <line x1="22" y1="178" x2="318" y2="178" stroke="${guide}" stroke-width="2" />
+          <!-- Baş & Boyun -->
+          <g transform="translate(0, ${headLift ? -7 : 0})">
+            <circle cx="64" cy="156" r="16" fill="${skin}" stroke="${ink}" stroke-width="2" />
+            <path d="M79 162 L96 162" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />
+            ${headLift ? `<line x1="64" y1="136" x2="64" y2="122" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />` : ""}
+          </g>
+          <!-- Gövde & Omurga Eğrisi -->
+          <path d="M96 150 Q140 ${active ? "156" : "143"} 186 153 L186 173 Q140 ${active ? "177" : "163"} 96 173 Z" fill="${skin}" stroke="${ink}" stroke-width="2" />
+          <!-- Hedef Karın & Diyafram Kas Vurgusu -->
+          <ellipse cx="146" cy="161" rx="28" ry="8" fill="${active ? align : muscle}" fill-opacity="0.28" />
+          ${!active
+            ? `<path d="M134 176 Q148 166 162 176" fill="none" stroke="${muscle}" stroke-width="2" stroke-dasharray="3 2" />`
+            : `<line x1="118" y1="176" x2="178" y2="176" stroke="${align}" stroke-width="3" />
+               <path d="M178 142 A15 15 0 0 1 192 156" fill="none" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />`}
+          <!-- Bacaklar -->
+          ${!isBug ? `
+            <path d="M184 158 L232 108 L266 175 L282 175" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M184 158 L232 108 L266 175 L282 175" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          ` : extended ? `
+            <path d="M184 158 L224 108 L224 72" fill="none" stroke="${guide}" stroke-width="6" stroke-linecap="round" />
+            <path d="M184 162 L282 164 L288 152" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M184 162 L282 164 L288 152" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="236" y1="150" x2="278" y2="150" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+          ` : `
+            <path d="M184 158 L188 108 L242 108" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M184 158 L188 108 L242 108" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          `}
+          <!-- Kollar -->
+          ${!isBug ? `
+            <path d="M108 155 L128 144 L146 151" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          ` : extended ? `
+            <path d="M108 155 L42 164" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" />
+            <path d="M108 155 L42 164" fill="none" stroke="${skin}" stroke-width="3" stroke-linecap="round" />
+            <line x1="86" y1="145" x2="46" y2="151" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+          ` : `
+            <path d="M108 155 L108 98" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" />
+            <path d="M108 155 L108 98" fill="none" stroke="${skin}" stroke-width="3" stroke-linecap="round" />
+          `}
+          <text x="24" y="24" fill="#626662" font-size="11" font-weight="600">${active ? "BEL YERE MÜHÜRLÜ • NÖTR PELVİS" : "BAŞLANGIÇ POZİSYONU"}</text>
+        </svg>`;
       }
 
-      return `
-        <svg class="w-full h-full max-w-[330px] max-h-[225px]" viewBox="0 0 340 236" fill="none" xmlns="http://www.w3.org/2000/svg">
-          ${gridBase}
-          ${bodySVG}
-        </svg>
-      `;
+      // B) KALÇA FLEKSÖRÜ LUNGE ESNETME
+      if (k.includes("hip") || k.includes("lunge") || k.includes("flexor") || k.includes("psoas")) {
+        const shift = s >= 2 ? 14 : 0;
+        const armUp = s >= 3;
+        return `<svg viewBox="0 0 340 215" class="w-full h-full max-w-[335px]">
+          ${defs}
+          <line x1="24" y1="188" x2="316" y2="188" stroke="${guide}" stroke-width="2" />
+          <path d="M150 126 L126 184 L74 184" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M150 126 L126 184 L74 184" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M156 126 L218 126 L218 185 L234 185" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M156 126 L218 126 L218 185 L234 185" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(${shift}, 0)">
+            <path d="M144 66 L162 66 L164 128 L142 128 Z" fill="${skin}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="154" cy="44" r="14" fill="${skin}" stroke="${ink}" stroke-width="2" />
+            <path d="M148 110 Q141 134 133 154" fill="none" stroke="${muscle}" stroke-width="6.5" stroke-linecap="round" opacity="0.55" />
+            ${armUp
+              ? `<path d="M152 72 L152 20" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" />
+                 <path d="M152 72 L152 20" fill="none" stroke="${skin}" stroke-width="3" stroke-linecap="round" />
+                 <line x1="166" y1="52" x2="166" y2="22" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />`
+              : `<path d="M152 74 L154 114 L164 120" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />`}
+            ${s >= 1 ? `<path d="M130 122 A14 14 0 0 0 144 136" fill="none" stroke="${align}" stroke-width="2.2" marker-end="url(#ag)" />` : ""}
+            ${shift > 0 ? `<line x1="174" y1="95" x2="200" y2="95" stroke="${align}" stroke-width="2.2" marker-end="url(#ag)" />` : ""}
+          </g>
+          <text x="24" y="24" fill="#626662" font-size="11" font-weight="600">KALÇA İÇERİ YUVARLI • İLİOPSOAS ESNEME</text>
+        </svg>`;
+      }
+
+      // C) KAPI EŞİĞİ GÖĞÜS ESNETME
+      if (k.includes("pec") || k.includes("door") || k.includes("chest")) {
+        const high = s >= 2;
+        const elbowY = high ? 78 : 98;
+        const handY = high ? 32 : 52;
+        return `<svg viewBox="0 0 340 215" class="w-full h-full max-w-[335px]">
+          ${defs}
+          <rect x="84" y="18" width="10" height="178" rx="3" fill="${guide}" />
+          <rect x="246" y="18" width="10" height="178" rx="3" fill="${guide}" />
+          <path d="M148 74 L192 74 L186 142 L154 142 Z" fill="${skin}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="170" cy="48" r="15" fill="${skin}" stroke="${ink}" stroke-width="2" />
+          <path d="M160 142 L156 194 M180 142 L184 194" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M160 142 L156 194 M180 142 L184 194" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M148 78 L94 ${elbowY} L94 ${handY}" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M148 78 L94 ${elbowY} L94 ${handY}" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M192 78 L246 ${elbowY} L246 ${handY}" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M192 78 L246 ${elbowY} L246 ${handY}" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="154,82 166,86 162,110" fill="${align}" opacity="0.35" />
+          <polygon points="186,82 174,86 178,110" fill="${align}" opacity="0.35" />
+          ${s >= 1 ? `<line x1="140" y1="96" x2="162" y2="96" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+                     <line x1="200" y1="96" x2="178" y2="96" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />` : ""}
+          <text x="108" y="24" fill="#626662" font-size="11" font-weight="600">${high ? "120° PECTORALİS MİNOR" : "90° GÖĞÜS AÇILIMI"}</text>
+        </svg>`;
+      }
+
+      // D) WALL ANGEL & CHIN TUCK
+      if (k.includes("wall") || k.includes("angel") || k.includes("chin")) {
+        const isY = s === 2;
+        const isChin = s >= 1;
+        return `<svg viewBox="0 0 340 215" class="w-full h-full max-w-[335px]">
+          ${defs}
+          <line x1="170" y1="16" x2="170" y2="198" stroke="${guide}" stroke-width="2" stroke-dasharray="4 4" />
+          <path d="M148 74 L192 74 L186 142 L154 142 Z" fill="${skin}" stroke="${ink}" stroke-width="2" />
+          <circle cx="170" cy="48" r="15" fill="${skin}" stroke="${ink}" stroke-width="2" />
+          ${isChin ? `<ellipse cx="170" cy="66" rx="6" ry="8" fill="${align}" opacity="0.35" />
+                      <line x1="170" y1="30" x2="170" y2="18" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />` : ""}
+          <polygon points="156,82 184,82 170,118" fill="${align}" opacity="0.3" />
+          <path d="M160 142 L156 194 M180 142 L184 194" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M160 142 L156 194 M180 142 L184 194" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
+          ${isY ? `
+            <path d="M148 78 L120 50 L110 22" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M148 78 L120 50 L110 22" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M192 78 L220 50 L230 22" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M192 78 L220 50 L230 22" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M102 72 Q100 48 104 28" fill="none" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+            <path d="M238 72 Q240 48 236 28" fill="none" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+          ` : `
+            <path d="M148 78 L118 102 L112 64" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M148 78 L118 102 L112 64" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M192 78 L222 102 L228 64" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M192 78 L222 102 L228 64" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          `}
+          <text x="24" y="24" fill="#626662" font-size="11" font-weight="600">${isY ? "Y POZİSYONUNA KAYDIR" : "W POZİSYONU & CHİN TUCK"}</text>
+        </svg>`;
+      }
+
+      // E) YÜZÜSTÜ Y-T-W VE TORASİK ROTASYON
+      const letter = s === 1 ? "Y" : s === 2 ? "T" : "W";
+      return `<svg viewBox="0 0 340 215" class="w-full h-full max-w-[335px]">
+        ${defs}
+        <rect x="40" y="18" width="260" height="178" rx="14" fill="none" stroke="${guide}" stroke-width="1.5" stroke-dasharray="4 4" />
+        <circle cx="170" cy="62" r="14" fill="${skin}" stroke="${ink}" stroke-width="2" />
+        <path d="M148 80 L192 80 L185 148 L155 148 Z" fill="${skin}" stroke="${ink}" stroke-width="2" />
+        <polygon points="156,86 184,86 170,122" fill="${align}" opacity="0.38" />
+        <path d="M161 148 L158 188 M179 148 L182 188" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M161 148 L158 188 M179 148 L182 188" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
+        ${letter === "Y" ? `
+          <path d="M148 82 L110 32 M192 82 L230 32" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M148 82 L110 32 M192 82 L230 32" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
+        ` : letter === "T" ? `
+          <path d="M148 84 L90 84 M192 84 L250 84" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M148 84 L90 84 M192 84 L250 84" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
+        ` : `
+          <path d="M148 84 L118 112 L112 76" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M148 84 L118 112 L112 76" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M192 84 L222 112 L228 76" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M192 84 L222 112 L228 76" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        `}
+        <line x1="140" y1="102" x2="162" y2="102" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+        <line x1="200" y1="102" x2="178" y2="102" stroke="${align}" stroke-width="2" marker-end="url(#ag)" />
+        <text x="52" y="34" fill="#626662" font-size="11" font-weight="600">ÜST SIRT AKTİVASYONU (${letter} FORMU)</text>
+      </svg>`;
     }
-
-    /**
-     * =========================================================================
-     * 3. DURUM YÖNETİMİ (LOCALSTORAGE + CAPACITOR APK KANCALARI)
-     * =========================================================================
-     */
-    const STORAGE_KEY = "alignflow_stitch_v2";
-
     function getTodayISO() {
       const now = new Date();
       const y = now.getFullYear();
@@ -2078,3 +1718,4 @@
   </script>
 </body>
 </html>
+
