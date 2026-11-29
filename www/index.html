@@ -3,132 +3,75 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2A6353" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>AlignFlow — Postür &amp; Omurga Hizalama</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & 100% OFFLINE SYSTEM TYPOGRAPHY
+       1. ORGANIC LINEN & BOTANICAL APOTHECARY DESIGN SYSTEM
        ========================================================================= */
     :root {
-      --bg-outer: #EAE7DF;
-      --bg-canvas: #F7F6F2;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #EFECE6;
-      --bg-subtle-hover: #E6E2D9;
-      --parchment-bg: #F6F3EB;
-      --parchment-line: #E6E0D2;
-
-      --border-hairline: #E5E2DA;
-      --border-strong: #CEC9BE;
-
-      --ink-primary: #1E201E;
-      --ink-secondary: #5F645F;
-      --ink-muted: #7B807B;
-
-      --sage-primary: #2A6353;
-      --sage-dark: #1E4B3F;
-      --sage-soft: #E6F0EC;
-      --sage-border: #C0DCD2;
-
-      --terra-muscle: #D86850;
-
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --radius-full: 9999px;
-
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --linen: #EFECE4;
+      --linen-light: #F7F5EF;
+      --clay: #E4DEC9;
+      --clay-soft: #E7E2D6;
+      --stone: #DCD5C5;
+      --moss: #233329;
+      --moss-soft: #DCE4DC;
+      --terracotta: #B85A3A;
+      --terracotta-soft: #EFE0D8;
+      --ink: #1C211D;
+      --muted: #5F655E;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background-color: var(--bg-outer);
-      color: var(--ink-primary);
+      background-color: var(--linen);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.52;
-      letter-spacing: -0.008em;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overscroll-behavior: none;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-      color: inherit;
-      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    /* Subtle tactile cotton-paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
-
-    h1, h2, h3, p {
-      margin: 0;
-    }
-
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .container { max-width: 460px; margin: 0 auto; padding: 0 24px; }
 
     /* =========================================================================
-       2. MOBILE-FIRST SHELL (MAX-WIDTH 460PX)
+       2. WHISPER-QUIET TOP HEADER & ORGANIC TR | EN TOGGLE
        ========================================================================= */
-    .app-shell {
-      width: 100%;
-      max-width: 460px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background-color: var(--bg-canvas);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 36px rgba(30, 32, 30, 0.06);
-    }
-
-    /* Sticky Top Header */
-    .top-bar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: rgba(247, 246, 242, 0.94);
+      z-index: 30;
+      background: rgba(239, 236, 228, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-hairline);
-      padding-top: var(--safe-top);
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
-    .top-bar-inner {
-      height: 58px;
-      padding: 0 18px;
+    .header-inner {
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -138,575 +81,689 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 9px;
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 50% 50% 15%;
+      background: var(--terracotta);
+      transform: rotate(-15deg);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 17px;
+      font-family: var(--font-serif);
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--ink-primary);
+      color: var(--ink);
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
 
-    .phase-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--sage-primary);
-      background-color: var(--sage-soft);
-      border: 1px solid var(--sage-border);
-      padding: 5px 11px;
-      border-radius: var(--radius-full);
+    .phase-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
       white-space: nowrap;
     }
 
-    .bell-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-secondary);
-      display: grid;
-      place-items: center;
+    .lang-pill {
       position: relative;
-      flex-shrink: 0;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      width: 68px;
+      height: 28px;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--clay-soft);
+      border: 1px solid rgba(28, 33, 29, 0.08);
+      cursor: pointer;
     }
 
-    .bell-btn:hover {
-      border-color: var(--sage-primary);
-      color: var(--sage-primary);
-    }
-
-    .bell-dot {
+    .lang-slider {
       position: absolute;
-      top: 7px;
-      right: 8px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--sage-primary);
+      top: 2px;
+      left: 2px;
+      width: 31px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--linen-light);
+      transition: transform 0.34s var(--ease-organic);
     }
 
-    /* Main Content Viewport */
-    .main-viewport {
-      flex: 1;
-      padding: 18px 18px calc(94px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .lang-pill[data-lang="en"] .lang-slider { transform: translateX(31px); }
 
-    /* Bottom 3-Tab Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 460px;
-      z-index: 40;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-hairline);
-      padding-bottom: var(--safe-bottom);
-    }
-
-    .bottom-nav-inner {
-      height: 64px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-    }
-
-    .nav-tab {
-      min-width: 84px;
-      min-height: 48px;
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    .nav-tab.active {
-      color: var(--sage-primary);
+    .lang-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 700;
+      color: var(--muted);
+      padding: 0;
+      cursor: pointer;
     }
+
+    .lang-btn.active { color: var(--moss); }
 
     /* =========================================================================
-       3. CARDS, TYPOGRAPHY & BUTTONS
+       3. IN-APP EDITORIAL TOAST
        ========================================================================= */
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .row-between {
+    .toast {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: calc(100% - 48px);
+      max-width: 412px;
+      z-index: 50;
+      background: var(--moss);
+      color: var(--linen-light);
+      padding: 13px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      transition: opacity 0.3s var(--ease-organic), transform 0.3s var(--ease-organic);
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .muted {
-      color: var(--ink-secondary);
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sage-primary);
-    }
-
-    .h2 {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-    }
-
-    .h3 {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      color: var(--ink-primary);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-subtle);
-      color: var(--ink-primary);
-    }
-
-    .btn-primary {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: var(--radius-md);
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--sage-dark);
-    }
-
-    .btn-secondary {
-      min-height: 46px;
-      padding: 0 14px;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      background-color: var(--bg-subtle);
-      color: var(--ink-primary);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-subtle-hover);
-    }
-
-    .btn-sm {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background-color: var(--border-hairline);
+    .toast.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-10px);
+      display: flex !important;
     }
 
     /* =========================================================================
-       4. TAB 1: "BUGÜN" (HOME) COMPONENTS
+       4. SHARED TYPOGRAPHY & ORGANIC MOTION
        ========================================================================= */
+    main { padding-top: 10px; padding-bottom: 104px; min-height: 100vh; }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      animation: gentleRise 0.42s var(--ease-organic) both;
+    }
+
+    .tab-panel.hidden { display: none !important; }
+
+    @keyframes gentleRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    h1, h2, h3, p { margin: 0; }
+
+    .editorial-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+    }
+
+    .display-serif {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .display-serif em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--moss);
+    }
+
+    .section-serif {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    button { transition: transform 0.2s var(--ease-organic), opacity 0.2s ease, background-color 0.25s ease; }
+    button:active { transform: scale(0.975); }
+
+    /* Seamless paper ink blend for anatomical sketches */
+    .blend-drawing {
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    /* =========================================================================
+       5. TAB 1 — TODAY (ASYMMETRIC EDITORIAL FOLIO & ORGANIC PEBBLES)
+       ========================================================================= */
+    .today-editorial-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .date-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     .ring-wrap {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 56px;
+      height: 56px;
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .ring-wrap svg {
-      width: 68px;
-      height: 68px;
+      width: 56px;
+      height: 56px;
       transform: rotate(-90deg);
     }
+
+    #ring-circle { transition: stroke-dashoffset 0.6s var(--ease-organic); }
 
     .ring-label {
       position: absolute;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--moss);
     }
 
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Sculptural Clay Arch Folio (Warm, Natural, Non-Boxy) */
+    .clay-folio {
+      position: relative;
+      background: var(--clay-soft);
+      border-radius: 38px 38px 22px 22px;
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .folio-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
-    .preview-tile {
-      background-color: var(--parchment-bg);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 6px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .preview-tile:hover {
-      border-color: var(--sage-primary);
-    }
-
-    .preview-thumb-box {
-      width: 100%;
-      height: 62px;
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: var(--parchment-bg);
-      border: 1px solid var(--parchment-line);
-      position: relative;
-    }
-
-    .preview-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .preview-tile span {
+    .natural-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--ink-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-    }
-
-    /* Micro-Break Timer Box */
-    .timer-box {
-      background-color: var(--bg-subtle);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .timer-digits {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      line-height: 1;
-    }
-
-    /* Checklist */
-    .habit-item {
-      width: 100%;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-subtle);
-      text-align: left;
-    }
-
-    .habit-check {
-      width: 21px;
-      height: 21px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 2px solid #9AA09A;
-      background-color: var(--bg-card);
-      display: grid;
-      place-items: center;
+      background: var(--linen-light);
+      color: var(--moss);
+    }
+
+    .folio-art-stage {
+      width: 100%;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+
+    .folio-art-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .btn-moss-organic {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: var(--moss);
+      color: var(--linen-light);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    /* Tactile Pebble Checkpoints (Organic Stone Tokens Instead of Table Rows) */
+    .pebble-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pebble-token {
+      width: 100%;
+      border: none;
+      background: var(--linen-light);
+      border-radius: 22px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.28s ease, transform 0.2s var(--ease-organic);
+    }
+
+    .pebble-token.done {
+      background: var(--moss-soft);
+    }
+
+    .pebble-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50% 50% 50% 25%;
+      border: 1.5px solid #969B92;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       font-size: 12px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--linen-light);
+      transition: all 0.25s var(--ease-organic);
     }
 
-    .habit-check.done {
-      background-color: var(--sage-primary);
-      border-color: var(--sage-primary);
+    .pebble-token.done .pebble-dot {
+      background: var(--moss);
+      border-color: var(--moss);
+      border-radius: 50%;
     }
 
-    .tip-card {
-      background-color: var(--sage-soft);
-      border: 1px solid var(--sage-border);
-      border-radius: var(--radius-lg);
+    /* Analog-Inspired Desk Rhythm Dial Directly on Linen */
+    .rhythm-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .arc-svg-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arc-svg-wrap svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+
+    #micro-arc-circle { transition: stroke-dashoffset 0.45s var(--ease-organic); }
+
+    .arc-center-text {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .arc-digits {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .arc-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .rhythm-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-pill-moss {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--moss);
+      color: var(--linen-light);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-pill-soft {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--clay-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Poetic Editorial Skeletal Note */
+    .skeletal-note {
+      background: var(--terracotta-soft);
+      border-radius: 24px 24px 24px 6px;
+      padding: 18px 20px;
+    }
+
+    /* =========================================================================
+       6. TAB 2 — ROUTINES (SINGLE STAGE SWITCHER -> STUDIO LOOKBOOK PLAYER)
+       ========================================================================= */
+    .focus-tags-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .focus-tags-row::-webkit-scrollbar { display: none; }
+
+    .focus-tag-btn {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--clay-soft);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .focus-tag-btn.active {
+      background: var(--moss);
+      color: var(--linen-light);
+    }
+
+    .single-stage-canvas {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: opacity 0.26s ease, transform 0.34s var(--ease-organic);
+    }
+
+    .single-stage-canvas.switching {
+      opacity: 0.16;
+      transform: translateY(6px);
+    }
+
+    .stage-hero-art {
+      width: 100%;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-hero-art img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .img-missing-note {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 14px 18px;
+      background: var(--clay-soft);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .stage-exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-ex-row {
+      width: 100%;
+      border: none;
+      background: var(--linen-light);
+      border-radius: 18px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .stage-ex-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terracotta);
+      width: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Stage B: Studio Lookbook Player */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-link-btn {
+      border: none;
+      background: var(--clay-soft);
+      color: var(--ink);
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .story-segments {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .story-seg-btn {
+      flex: 1;
+      height: 18px;
+      padding: 7px 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .story-seg-bar {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--stone);
+      transition: background-color 0.25s ease;
+    }
+
+    .story-seg-btn.passed .story-seg-bar { background: rgba(35, 51, 41, 0.42); }
+    .story-seg-btn.active .story-seg-bar { background: var(--moss); }
+
+    .upper-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .illustration-stage {
+      width: 100%;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illustration-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-organic);
+    }
+
+    .illustration-stage img.fading { opacity: 0.2; transform: scale(0.98); }
+
+    .step-label-caption {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+    }
+
+    .lower-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .instruction-card {
+      background: var(--linen-light);
+      border-radius: 22px;
       padding: 15px 16px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
     }
 
-    .tip-badge-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* =========================================================================
-       5. TAB 2: "RUTİNLER" COMPONENTS
-       ========================================================================= */
-    .pill-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-
-    .pill-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill {
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-card);
-      color: var(--ink-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .pill.active {
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-      border-color: var(--sage-primary);
-    }
-
-    .ex-chip {
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-subtle);
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .ex-chip.active {
-      background-color: var(--sage-soft);
-      color: var(--sage-primary);
-      border: 1px solid var(--sage-border);
-    }
-
-    .step-pill {
-      padding: 5px 10px;
-      border-radius: var(--radius-full);
-      background-color: var(--bg-subtle);
-      color: var(--ink-secondary);
+    .step-num-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 20%;
+      background: var(--terracotta);
+      color: var(--linen-light);
       font-family: var(--font-mono);
       font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .step-pill.active {
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-    }
-
-    .sketch-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--parchment-line);
-      background-color: var(--parchment-bg);
-    }
-
-    .sketch-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sketch-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      background-color: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-full);
-      padding: 4px 10px;
-      font-size: 11.5px;
       font-weight: 700;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .auto-play-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 2;
-      background-color: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--sage-border);
-      border-radius: var(--radius-full);
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--sage-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .step-box {
-      background-color: var(--bg-subtle);
-      border-radius: 13px;
-      padding: 12px 14px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--radius-full);
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
-    .breath-bar {
-      background-color: var(--sage-soft);
-      border: 1px solid var(--sage-border);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
+    .breath-inline-bar {
+      background: var(--moss-soft);
+      border-radius: 20px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    /* =========================================================================
-       6. TAB 3: "İLERLEME" (CALENDAR & ROADMAP) COMPONENTS
-       ========================================================================= */
-    .cal-nav-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-primary);
-      font-size: 16px;
+    .clock-toggle-btn {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--linen-light);
+      color: var(--moss);
+      font-family: var(--font-mono);
+      font-size: 13px;
       font-weight: 700;
-      display: grid;
-      place-items: center;
+      cursor: pointer;
     }
 
+    .studio-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+    }
+
+    .btn-prev {
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      background: var(--clay-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      background: var(--moss);
+      color: var(--linen-light);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       7. TAB 3 — PROGRESS (NATURAL CALENDAR & 4-WEEK ROADMAP)
+       ========================================================================= */
     .cal-weekdays, .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -715,9 +772,9 @@
     }
 
     .cal-weekdays span {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .cal-day-wrap {
@@ -728,971 +785,1100 @@
     }
 
     .cal-day {
-      width: 33px;
-      height: 33px;
-      border-radius: var(--radius-full);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-primary);
-      display: grid;
-      place-items: center;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
     }
 
-    .cal-day.done {
-      background-color: var(--sage-soft);
-      color: var(--sage-primary);
+    .cal-day.done { background: var(--moss); color: var(--linen-light); font-weight: 700; }
+    .cal-day.today { background: var(--terracotta-soft); color: var(--terracotta); font-weight: 700; }
+
+    .streak-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
-    .cal-day.today {
-      border: 2px solid var(--sage-primary);
-      font-weight: 700;
-      color: var(--sage-primary);
-    }
-
-    .cal-day.today.done {
-      background-color: var(--sage-primary);
-      color: #FFFFFF;
-    }
-
-    .milestone-box {
-      background-color: var(--bg-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      border: 1px solid transparent;
-    }
-
-    .milestone-box.active {
-      background-color: var(--sage-soft);
-      border-color: var(--sage-border);
+    .roadmap-card {
+      background: var(--linen-light);
+      border-radius: 22px;
+      padding: 15px 17px;
     }
 
     /* =========================================================================
-       7. TOAST & 4-WEEK ROADMAP MODAL
+       8. WHISPER-THIN EDGE-TO-EDGE LINEN BOTTOM NAVIGATION (NO FLOATING PILL)
        ========================================================================= */
-    .toast-host {
+    nav {
       position: fixed;
-      top: calc(66px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 428px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(239, 236, 228, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(28, 33, 29, 0.07);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .toast-item {
-      pointer-events: auto;
-      background-color: #1E201E;
-      color: #F7F6F2;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
+    .nav-inner {
+      max-width: 460px;
+      margin: 0 auto;
+      height: 62px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
-      animation: slideUp 0.2s ease-out;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background-color: rgba(30, 32, 30, 0.46);
-      backdrop-filter: blur(4px);
+    .nav-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 12px;
+      gap: 4px;
+      height: 100%;
+      padding: 0;
+      cursor: pointer;
     }
 
-    @media (min-width: 500px) {
-      .modal-backdrop {
-        align-items: center;
-      }
+    .nav-btn.active {
+      color: var(--moss);
+      font-weight: 700;
     }
 
-    .modal-panel {
-      width: 100%;
-      max-width: 436px;
-      max-height: 85vh;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow: hidden;
-      animation: slideUp 0.2s ease-out;
+    .nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-organic);
     }
 
-    .modal-scroll {
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .nav-btn.active .nav-dot {
+      background: var(--terracotta);
+      transform: scale(1.2);
     }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-in {
-      animation: slideUp 0.18s ease-out;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- =====================================================================
-         1. STICKY HEADER
-         ===================================================================== -->
-    <header class="top-bar">
-      <div class="top-bar-inner">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20" />
-              <path d="M8 6.5c2.5 1.5 5.5 1.5 8 0" />
-              <path d="M7 12c3 1.8 7 1.8 10 0" />
-              <path d="M8 17.5c2.5 1.5 5.5 1.5 8 0" />
-            </svg>
-          </div>
-          <span class="brand-title">AlignFlow</span>
-        </div>
 
-        <div class="header-right">
-          <button type="button" id="header-phase-badge" class="phase-pill" onclick="openRoadmapModal()" title="4 Haftalık Planı Aç">
-            Hafta 1 • Motor Kontrol
-          </button>
-          <button type="button" class="bell-btn" onclick="testNotificationBell()" aria-label="Bildirim ve Ses Testi" title="Bildirim Sesini Test Et">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="bell-dot" id="header-bell-dot"></span>
-          </button>
+  <!-- WHISPER-QUIET EDITORIAL HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">AlignFlow</span>
+      </div>
+
+      <div class="header-right">
+        <span id="phase-pill" class="phase-sub">Hafta 1 • Motor Kontrol</span>
+        <div id="lang-switch" class="lang-pill" data-lang="tr" role="group" aria-label="Language Switch">
+          <span class="lang-slider"></span>
+          <button type="button" class="lang-btn active" data-val="tr" onclick="changeLanguage('tr')">TR</button>
+          <button type="button" class="lang-btn" data-val="en" onclick="changeLanguage('en')">EN</button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Toast Container -->
-    <div id="toast-host" class="toast-host"></div>
+  <!-- NON-INTRUSIVE IN-APP TOAST -->
+  <div id="toast-bar" class="toast hidden">
+    <span id="toast-msg"></span>
+    <button type="button" onclick="hideToast()" style="background:none;border:none;color:var(--linen-light);font-weight:700;cursor:pointer;font-size:14px;">✕</button>
+  </div>
 
-    <!-- =====================================================================
-         MAIN VIEWPORT
-         ===================================================================== -->
-    <main class="main-viewport">
+  <main>
+    <div class="container">
 
       <!-- ===================================================================
-           TAB 1: BUGÜN (HOME)
+           TAB 1: TODAY (Bugün)
            =================================================================== -->
-      <section id="tab-today" class="stack fade-in">
-        <!-- Daily Alignment Ring Card -->
-        <div class="card" style="display:flex; align-items:center; gap:16px;">
-          <div class="ring-wrap">
-            <svg viewBox="0 0 68 68">
-              <circle cx="34" cy="34" r="28" fill="none" stroke="#EFECE6" stroke-width="6" />
-              <circle id="ring-circle" cx="34" cy="34" r="28" fill="none" stroke="#2A6353" stroke-width="6"
-                stroke-dasharray="175.93" stroke-dashoffset="175.93" stroke-linecap="round"
-                style="transition: stroke-dashoffset 0.45s ease;" />
+      <section id="tab-today" class="tab-panel">
+
+        <!-- 1. Editorial Date & Daily Alignment Header -->
+        <div class="today-editorial-head">
+          <div>
+            <div id="lbl-today-date" class="date-sub">29 Kasım, Pazar</div>
+            <h1 id="lbl-today-title" class="display-serif"><em>Omurga</em> &amp; Pelvis Dengesi</h1>
+          </div>
+          <div class="ring-wrap" title="Günlük Hizalama">
+            <svg viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#DCD5C5" stroke-width="4.5" />
+              <circle id="ring-circle" cx="28" cy="28" r="23" fill="none" stroke="#233329" stroke-width="4.5"
+                stroke-dasharray="144.51" stroke-dashoffset="144.51" stroke-linecap="round" />
             </svg>
             <span id="ring-pct" class="ring-label">%0</span>
           </div>
-          <div style="flex:1; min-width:0;">
-            <div class="row-between">
-              <span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">Günlük Hizalama</span>
-              <span id="daily-score" class="mono" style="font-size:12px; font-weight:700; color:var(--sage-primary);">0 / 4</span>
-            </div>
-            <h1 style="font-size:17px; font-weight:700; margin-top:2px;">Omurga &amp; Pelvis Dengesi</h1>
-            <p class="muted" style="font-size:13px; margin-top:2px;">Pelvis, göğüs ve boyun zincirini hizala.</p>
-          </div>
         </div>
 
-        <!-- Hero Card: 10 Dk Tüm Zincir Akışı -->
-        <div class="card stack">
-          <div class="row-between">
-            <span class="badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A6353" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" stroke-linecap="round" />
-              </svg>
-              10 Dakika • Ekipmansız
+        <!-- 2. Sculptural Warm Clay Arch Folio (10-Min Flow) -->
+        <div class="clay-folio">
+          <div class="folio-meta-row">
+            <span class="natural-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span id="lbl-hero-badge">10 Dakika • Ekipmansız</span>
             </span>
-            <span class="muted" style="font-size:12px; font-weight:600;">6 Adımlı Akış</span>
+            <span id="daily-score" class="mono muted" style="font-size:12px; font-weight:700;">0 / 4</span>
+          </div>
+
+          <div class="folio-art-stage">
+            <img class="blend-drawing" src="./assets/1_nefes_pelvik_tilt.png" onerror="imgFallback(this)" alt="Tüm Zincir Akışı" />
           </div>
 
           <div>
-            <h2 class="h2">10 Dk Tüm Zincir Akışı</h2>
-            <p class="muted" style="font-size:13.5px; margin-top:4px;">
+            <h2 id="lbl-hero-title" class="section-serif">10 Dk Tüm Zincir Akışı</h2>
+            <p id="lbl-hero-desc" class="muted" style="font-size:13.5px; margin-top:5px; line-height:1.5;">
               Anterior pelvic tilt, içe dönük omuz ve öne uzanan baş duruşunu tek seansta dengeler.
             </p>
           </div>
 
-          <!-- 3 Clickable Anatomical Sketch Thumbnail Tiles with Inline SVG Fallback -->
-          <div class="preview-grid">
-            <button type="button" class="preview-tile" onclick="openExerciseAt('full-chain-10m', 0)">
-              <div class="preview-thumb-box">
-                <img src="./assets/1_nefes_pelvik_tilt.png" alt="01. Pelvik Tilt"
-                     onerror="handleSketchImgError(this, 'supine_90_90')" />
-              </div>
-              <span>01. Pelvik Tilt</span>
-            </button>
-
-            <button type="button" class="preview-tile" onclick="openExerciseAt('full-chain-10m', 2)">
-              <div class="preview-thumb-box">
-                <img src="./assets/3_kapi_esigi_gogus.png" alt="03. Göğüs Açma"
-                     onerror="handleSketchImgError(this, 'doorway_pec')" />
-              </div>
-              <span>03. Göğüs Açma</span>
-            </button>
-
-            <button type="button" class="preview-tile" onclick="openExerciseAt('full-chain-10m', 4)">
-              <div class="preview-thumb-box">
-                <img src="./assets/5_wall_angel_chin_tuck.png" alt="05. Wall Angel"
-                     onerror="handleSketchImgError(this, 'wall_angel')" />
-              </div>
-              <span>05. Wall Angel</span>
-            </button>
-          </div>
-
-          <button type="button" class="btn-primary" onclick="startRoutineFlow('full-chain-10m')">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>Akışı Başlat</span>
+          <button type="button" class="btn-moss-organic" onclick="openExerciseAt('full-chain-10m', 0)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="lbl-start-flow">Akışı Başlat</span>
           </button>
         </div>
 
-        <!-- 45 Dk Mikro Mola Sayacı & Gün İçi Postür Durakları -->
-        <div class="card stack">
+        <!-- 3. Tactile Pebble Checkpoints (Gün İçi Postür Durakları) -->
+        <div class="stack" style="gap:10px;">
           <div class="row-between">
-            <div>
-              <h3 class="h3">45 Dk Mikro Mola Sayacı</h3>
-              <p class="muted" style="font-size:12.5px;">Uzun oturma kilitlenmesini önler</p>
-            </div>
-            <button type="button" id="sound-btn" class="btn-secondary" style="min-height:32px; padding:0 10px; font-size:12px;" onclick="toggleSound()">
-              Ses: Açık
-            </button>
+            <span id="lbl-habits-title" style="font-size:14px; font-weight:700;">Gün İçi Postür Durakları</span>
+            <span id="habits-left" class="mono muted" style="font-size:12px; font-weight:600;">Kalan: 3</span>
           </div>
-
-          <div class="timer-box">
-            <span id="micro-display" class="timer-digits">45:00</span>
-            <div style="display:flex; gap:8px;">
-              <button type="button" id="micro-toggle" class="btn-sm" style="background:var(--sage-primary); color:#FFFFFF;" onclick="toggleMicroTimer()">Başlat</button>
-              <button type="button" class="btn-sm" style="background:var(--bg-card); border:1px solid var(--border-hairline); color:var(--ink-secondary);" onclick="resetMicroTimer()">Sıfırla</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="stack" style="gap:9px;">
-            <div class="row-between">
-              <span style="font-size:14px; font-weight:700;">Gün İçi Postür Durakları</span>
-              <span id="habits-left" class="mono muted" style="font-size:12px; font-weight:600;">Kalan: 3</span>
-            </div>
-            <div id="habits-container" class="stack" style="gap:8px;"></div>
-          </div>
+          <div id="habits-container" class="pebble-group"></div>
         </div>
 
-        <!-- Günlük İskelet Komutu -->
-        <div class="tip-card">
-          <div class="tip-badge-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M12 2v20M5 8h14M7 15h10" />
+        <!-- 4. Analog-Inspired 45-Min Micro-Break Dial Directly on Linen -->
+        <div class="rhythm-section">
+          <div class="arc-svg-wrap">
+            <svg viewBox="0 0 112 112">
+              <circle cx="56" cy="56" r="48" fill="none" stroke="#DCD5C5" stroke-width="4.5" />
+              <circle id="micro-arc-circle" cx="56" cy="56" r="48" fill="none" stroke="#233329" stroke-width="4.5"
+                stroke-dasharray="301.59" stroke-dashoffset="0" stroke-linecap="round" />
             </svg>
-          </div>
-          <div>
-            <div class="eyebrow">Günlük İskelet Komutu</div>
-            <p style="font-size:13.5px; margin-top:4px; color:var(--ink-primary);">
-              Omuzlarını geriye sıkma; <strong>köprücük kemiklerini iki yana genişlet</strong> ve başının tepesinden tavana doğru uza.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           TAB 2: RUTİNLER
-           =================================================================== -->
-      <section id="tab-routines" class="stack hidden fade-in">
-        <!-- Horizontal Routine Selector Pills -->
-        <div id="routine-pills" class="pill-row"></div>
-
-        <!-- Exercise Selector Chips -->
-        <div id="exercise-pills" class="pill-row"></div>
-
-        <!-- Active Exercise Card -->
-        <div class="card stack">
-          <div class="row-between">
-            <div id="step-pills" class="pill-row"></div>
-            <span id="ex-counter" class="mono muted" style="font-size:12.5px; font-weight:700; flex-shrink:0;">01 / 06</span>
+            <div class="arc-center-text">
+              <span id="micro-display" class="arc-digits">45:00</span>
+              <span id="lbl-arc-sub" class="arc-sub">Mola</span>
+            </div>
           </div>
 
-          <div>
+          <div class="rhythm-info">
             <div class="row-between">
-              <span id="ex-target" style="font-size:12px; font-weight:700; color:var(--sage-primary);">Pelvis &amp; Diyafram</span>
-              <span id="ex-reps" class="mono muted" style="font-size:12px;">10 derin nefes</span>
+              <span id="lbl-micro-title" style="font-size:14.5px; font-weight:700;">45 Dk Mikro Mola</span>
+              <button type="button" id="sound-btn" class="btn-pill-soft" style="height:28px; padding:0 10px; font-size:11px;" onclick="toggleSound()">Ses: Açık</button>
             </div>
-            <h2 id="ex-title" class="h2" style="margin-top:3px;">90/90 Nefes ve Pelvik Tilt</h2>
-          </div>
-
-          <!-- Image Display Frame with Parchment Fallback -->
-          <div class="sketch-frame" id="sketch-frame-container">
-            <span id="step-tag" class="sketch-tag">Başlangıç</span>
-            <button type="button" id="autoplay-btn" class="auto-play-tag" onclick="toggleAutoPlay()">
-              ▶ Otomatik Akış
-            </button>
-            <img id="ex-image" src="./assets/1_nefes_pelvik_tilt.png" alt="Anatomik Egzersiz Çizimi" />
-            <div id="ex-fallback-slot" class="hidden" style="width:100%; height:100%;"></div>
-          </div>
-
-          <!-- Numbered Step Instruction Box -->
-          <div class="step-box">
-            <div id="step-badge-num" class="step-num">0</div>
-            <p id="step-desc" style="font-size:14px; color:var(--ink-primary);"></p>
-          </div>
-
-          <!-- Breathing Rhythm & Exercise Countdown Timer -->
-          <div class="breath-bar">
-            <div>
-              <div class="muted" style="font-size:11px;">Nefes Ritmi &amp; Süre</div>
-              <div id="ex-breath" class="mono" style="font-weight:700; color:var(--ink-primary);">4 sn Al • 6 sn Ver</div>
+            <p id="lbl-micro-sub" class="muted" style="font-size:12.5px; line-height:1.42;">
+              Oturma kilitlenmesini önlemek için her 45 dakikada bir 60 sn ayağa kalk.
+            </p>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="micro-toggle" class="btn-pill-moss" onclick="toggleMicroTimer()">Başlat</button>
+              <button type="button" id="micro-reset" class="btn-pill-soft" onclick="resetMicroTimer()">Sıfırla</button>
             </div>
-            <button type="button" id="ex-clock-btn" class="btn-secondary mono" style="min-height:36px; background:#FFFFFF; border-color:var(--sage-border); color:var(--sage-primary);" onclick="toggleExClock()">
-              ▶ 01:30
-            </button>
-          </div>
-
-          <!-- Previous / Next Step Controls -->
-          <div class="grid-2">
-            <button type="button" class="btn-secondary" onclick="prevStep()">‹ Önceki</button>
-            <button type="button" id="next-step-btn" class="btn-primary" onclick="nextStep()">Sonraki Adım ›</button>
           </div>
         </div>
+
+        <!-- 5. Poetic Terracotta-Tinted Skeletal Cue -->
+        <div class="skeletal-note">
+          <div id="lbl-cue-tag" class="editorial-kicker">GÜNLÜK İSKELET KOMUTU</div>
+          <p id="lbl-cue-text" style="font-family:var(--font-serif); font-size:18px; line-height:1.42; margin-top:5px; color:var(--ink);">
+            Omuzlarını geriye sıkma; <strong>köprücük kemiklerini iki yana genişlet</strong> ve başının tepesinden tavana doğru uza.
+          </p>
+        </div>
+
       </section>
 
       <!-- ===================================================================
-           TAB 3: İLERLEME
+           TAB 2: ROUTINES (Single Stage Switcher -> Studio Lookbook Player)
            =================================================================== -->
-      <section id="tab-progress" class="stack hidden fade-in">
-        <!-- Monthly Calendar Card -->
-        <div class="card stack">
-          <div class="row-between">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Önceki Ay">‹</button>
-              <div>
-                <div style="font-size:10.5px; font-weight:700; color:var(--sage-primary); letter-spacing:0.04em;">TAKVİM &amp; SERİ</div>
-                <h2 id="cal-title" class="h3">Kasım 2026</h2>
-              </div>
-              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Sonraki Ay">›</button>
-            </div>
-            <span class="phase-pill mono">Seri: <span id="streak-val">0</span> Gün</span>
+      <section id="tab-routines" class="tab-panel hidden">
+
+        <!-- STAGE A: SINGLE STAGE SWITCHER -->
+        <div id="routines-stage-a" class="stack" style="gap:18px;">
+          <div class="focus-tags-row" role="tablist">
+            <button type="button" class="focus-tag-btn active" data-focus="full-chain-10m" onclick="selectFocusTab('full-chain-10m')">Tüm Zincir</button>
+            <button type="button" class="focus-tag-btn" data-focus="desk-reset-3m" onclick="selectFocusTab('desk-reset-3m')">Boyun &amp; Göğüs</button>
+            <button type="button" class="focus-tag-btn" data-focus="evening-unwind-5m" onclick="selectFocusTab('evening-unwind-5m')">Omurga &amp; Bel</button>
           </div>
 
-          <div class="cal-weekdays">
+          <div id="single-stage-canvas" class="single-stage-canvas">
+            <div id="stage-hero-art" class="stage-hero-art">
+              <img id="stage-preview-img" class="blend-drawing" src="./assets/1_nefes_pelvik_tilt.png" onerror="imgFallback(this)" alt="Rutin Önizleme" />
+            </div>
+
+            <div>
+              <span id="stage-meta" class="editorial-kicker">10 DK • 6 HAREKET</span>
+              <h2 id="stage-title" class="display-serif" style="margin-top:4px;">10 Dk Tüm Zincir</h2>
+              <p id="stage-desc" class="muted" style="font-size:13.5px; margin-top:6px; line-height:1.5;">
+                Pelvis, göğüs kafesi ve boyun zincirini baştan sona dengeler.
+              </p>
+            </div>
+
+            <div id="stage-exercise-list" class="stage-exercise-list"></div>
+
+            <button type="button" id="stage-start-btn" class="btn-moss-organic" onclick="startSelectedStageRoutine()">
+              Akışı Başlat
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE B: STUDIO LOOKBOOK WORKOUT PLAYER -->
+        <div id="routines-stage-b" class="stack hidden" style="gap:14px;">
+          <div class="studio-header">
+            <button type="button" id="back-routines-btn" class="back-link-btn" onclick="returnToRoutinePicker()">‹ Rutinler</button>
+            <span id="player-routine-title" style="font-family:var(--font-serif); font-size:18px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">10 Dk Tüm Zincir</span>
+            <span id="ex-counter" class="mono" style="font-size:12px; font-weight:700; color:var(--moss); flex-shrink:0;">01 / 06</span>
+          </div>
+
+          <div id="story-segments" class="story-segments"></div>
+
+          <div id="upper-stage" class="upper-stage">
+            <div id="player-art-wrap" class="illustration-stage">
+              <img id="ex-image" class="blend-drawing" src="./assets/1_nefes_pelvik_tilt.png" onerror="imgFallback(this)" alt="Anatomik Egzersiz Çizimi" />
+            </div>
+            <span id="step-label-caption" class="step-label-caption">Başlangıç</span>
+          </div>
+
+          <div class="lower-stage">
+            <div>
+              <div class="row-between">
+                <span id="ex-target" class="editorial-kicker">Pelvis &amp; Diyafram</span>
+                <span id="ex-reps" class="mono muted" style="font-size:12px; font-weight:500;">10 derin nefes</span>
+              </div>
+              <h2 id="ex-title" class="section-serif" style="margin-top:4px;">90/90 Nefes ve Pelvik Tilt</h2>
+            </div>
+
+            <div class="instruction-card">
+              <div id="step-badge-num" class="step-num-pill">0</div>
+              <p id="step-desc" style="font-size:14px; line-height:1.54;"></p>
+            </div>
+
+            <div class="breath-inline-bar">
+              <div>
+                <div id="lbl-breath-title" class="muted" style="font-size:11px; font-weight:600;">Nefes Ritmi</div>
+                <div id="ex-breath" class="mono" style="font-weight:700; font-size:12.5px; color:var(--moss);">4 sn Al • 6 sn Ver</div>
+              </div>
+              <button type="button" id="ex-clock-btn" class="clock-toggle-btn" onclick="toggleExClock()">01:30</button>
+            </div>
+
+            <div class="studio-nav-grid">
+              <button type="button" id="prev-step-btn" class="btn-prev" onclick="prevStep()">‹ Önceki</button>
+              <button type="button" id="next-step-btn" class="btn-next" onclick="nextStep()">Sonraki Adım ›</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: PROGRESS (İlerleme)
+           =================================================================== -->
+      <section id="tab-progress" class="tab-panel hidden">
+        <div class="stack">
+          <div class="row-between">
+            <div>
+              <div id="lbl-cal-tag" class="editorial-kicker">TAKVİM &amp; SERİ</div>
+              <h2 id="cal-title" class="display-serif" style="margin-top:2px;">Kasım 2026</h2>
+            </div>
+            <span class="streak-pill"><span id="lbl-streak-prefix">Seri</span>: <span id="streak-val">0</span> <span id="lbl-day-unit">Gün</span></span>
+          </div>
+
+          <div id="cal-weekdays" class="cal-weekdays">
             <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
           </div>
           <div id="cal-grid" class="cal-grid"></div>
 
-          <div class="row-between" style="background:var(--bg-subtle); padding:10px 12px; border-radius:12px; font-size:13px;">
-            <span style="font-weight:600;">Bu ay tamamlanan gün</span>
-            <span id="month-done-val" class="mono" style="font-weight:700; color:var(--sage-primary);">0 Gün (%0)</span>
+          <div class="row-between" style="background:var(--clay-soft); padding:13px 16px; border-radius:18px; font-size:13px;">
+            <span id="lbl-month-done-label" style="font-weight:600;">Bu ay tamamlanan gün</span>
+            <span id="month-done-val" class="mono" style="font-weight:700; color:var(--moss);">0 Gün</span>
           </div>
         </div>
 
-        <!-- 4-Week Recovery Roadmap Card -->
-        <div class="card stack">
-          <div class="row-between">
-            <h3 class="h3">4 Haftalık İyileşme Planı</h3>
-            <button type="button" onclick="openRoadmapModal()" style="font-size:12.5px; font-weight:700; color:var(--sage-primary);">
-              4 Haftalık Detaylı Planı Gör ›
-            </button>
+        <div class="stack" style="gap:10px;">
+          <h3 id="lbl-plan-title" class="section-serif">4 Haftalık İyileşme Planı</h3>
+          <div class="roadmap-card">
+            <div id="lbl-w1-title" style="font-size:14px; font-weight:700; color:var(--moss);">1–2. Hafta: Nötr Eksen &amp; Motor Kontrol</div>
+            <p id="lbl-w1-desc" class="muted" style="font-size:13px; margin-top:3px;">Bel boşluğunu yere mühürleme, kalça fleksörü açma ve derin boyun aktivasyonu.</p>
           </div>
-
-          <div id="roadmap-summary-list" class="stack" style="gap:9px;"></div>
-
-          <button type="button" id="mark-today-btn" class="btn-primary" onclick="toggleTodayDone()">
-            Bugünü Tamamlandı İşaretle
-          </button>
+          <div class="roadmap-card">
+            <div id="lbl-w2-title" style="font-size:14px; font-weight:700; color:var(--ink);">3. Hafta: İzometrik Dayanıklılık</div>
+            <p id="lbl-w2-desc" class="muted" style="font-size:13px; margin-top:3px;">Tepe noktalarında 3 saniye sabit kasılma ve kontrollü nefes geçişleri.</p>
+          </div>
+          <div class="roadmap-card">
+            <div id="lbl-w3-title" style="font-size:14px; font-weight:700; color:var(--ink);">4. Hafta: Otomatik Duruş Hafızası</div>
+            <p id="lbl-w3-desc" class="muted" style="font-size:13px; margin-top:3px;">Gün içi mikro molalarla omurganın nötr hizayı koruma süresi artar.</p>
+          </div>
+          <button type="button" id="mark-done-btn" class="btn-moss-organic" style="margin-top:6px;" onclick="markTodayDone()">Bugünü Tamamlandı İşaretle</button>
         </div>
       </section>
 
-    </main>
-
-    <!-- =====================================================================
-         BOTTOM 3-TAB NAVIGATION
-         ===================================================================== -->
-    <nav class="bottom-nav" aria-label="Alt Menü">
-      <div class="bottom-nav-inner">
-        <button type="button" class="nav-tab active" data-nav="today" onclick="switchTab('today')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
-          </svg>
-          <span>Bugün</span>
-        </button>
-
-        <button type="button" class="nav-tab" data-nav="routines" onclick="switchTab('routines')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="5" r="2.2" />
-            <path d="M12 9v6" />
-            <path d="M7.5 11.5L12 10l4.5 1.5" />
-            <path d="M9.5 21l2.5-6 2.5 6" />
-          </svg>
-          <span>Rutinler</span>
-        </button>
-
-        <button type="button" class="nav-tab" data-nav="progress" onclick="switchTab('progress')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="17" rx="2.5" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-            <path d="M8 15l2.5 2.5L16 12.5" />
-          </svg>
-          <span>İlerleme</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- =====================================================================
-         4-WEEK DETAILED ROADMAP MODAL
-         ===================================================================== -->
-    <div id="roadmap-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRoadmapModal()">
-      <div class="modal-panel">
-        <div class="row-between">
-          <div>
-            <div class="eyebrow">Aşamalı İlerleme Kriterleri</div>
-            <h3 class="h3" style="margin-top:2px;">4 Haftalık Detaylı Postür Planı</h3>
-          </div>
-          <button type="button" class="btn-secondary" style="min-height:34px; padding:0 11px;" onclick="closeRoadmapModal()">✕</button>
-        </div>
-        <div id="roadmap-modal-list" class="modal-scroll"></div>
-        <button type="button" class="btn-primary" onclick="closeRoadmapModal()">Anladım, Kapat</button>
-      </div>
     </div>
-  </div>
+  </main>
 
-  <!-- =========================================================================
-       APPLICATION LOGIC, EXTENSIBLE ROUTINES & FALLBACK SKETCHES
-       ========================================================================= -->
+  <!-- WHISPER-THIN EDGE-TO-EDGE LINEN NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <button type="button" class="nav-btn active" data-nav="today" onclick="switchTab('today')">
+        <span id="nav-today">Bugün</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="routines" onclick="switchTab('routines')">
+        <span id="nav-routines">Rutinler</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="progress" onclick="switchTab('progress')">
+        <span id="nav-progress">İlerleme</span>
+        <span class="nav-dot"></span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-    /**
-     * =========================================================================
-     * 1. EXTENSIBLE ROUTINES CONFIG ARRAY
-     *    Add new routines or exercises here without changing any UI logic.
-     * =========================================================================
-     */
-    const ROUTINES = [
-      {
-        id: "full-chain-10m",
-        title: "10 Dk Tüm Zincir",
-        exercises: [
-          {
-            title: "90/90 Nefes ve Pelvik Tilt",
-            target: "Pelvis & Diyafram",
-            reps: "10 derin nefes",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 90,
-            image: "./assets/1_nefes_pelvik_tilt.png",
-            fallbackKey: "supine_90_90",
-            steps: [
-              { label: "Başlangıç", text: "Sırtüstü yat, dizlerini bük ve ayaklarını yere bas. Bel altında doğal kavis varken omuzlarını gevşet." },
-              { label: "Adım 1", text: "Burnundan 4 saniye nefes al; alt kaburgalarının yanlara ve sırt arkasına genişlediğini hisset." },
-              { label: "Adım 2", text: "Ağzından 6 saniye üflerken alt kaburgaları indir ve belini yere tamamen bastır." },
-              { label: "Adım 3", text: "Bel zeminle temasını koruyarak 2 saniye bekle ve yavaşça başlangıç pozisyonuna dön." }
-            ]
-          },
-          {
-            title: "Kalça Fleksörü Esnetme",
-            target: "İliopsoas & Ön Kalça",
-            reps: "45 sn / taraf",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 90,
-            image: "./assets/2_kalca_fleksoru.png",
-            fallbackKey: "hip_flexor",
-            steps: [
-              { label: "Başlangıç", text: "Bir dizin yerde, diğer ayağın önde 90 derece açıyla diz üstü çök; gövdeni dik tut." },
-              { label: "Adım 1", text: "Öne eğilmeden önce kemer tokanı yukarı çevirir gibi leğen kemiğini geriye/içeri yuvarla." },
-              { label: "Adım 2", text: "Belini çukurlaştırmadan kalçanı 3–5 cm öne kaydırarak kasık önündeki gerilimi bul." },
-              { label: "Adım 3", text: "Aynı taraftaki kolunu tavana uzatarak sakin nefeslerle 45 saniye boyunca esnemeyi sürdür." }
-            ]
-          },
-          {
-            title: "Kapı Eşiği Göğüs Esnetme",
-            target: "Pectoralis Major / Minor",
-            reps: "45 sn × 2 açı",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 90,
-            image: "./assets/3_kapi_esigi_gogus.png",
-            fallbackKey: "doorway_pec",
-            steps: [
-              { label: "Başlangıç", text: "Kapı eşiğinde dur, ön kollarını dirsekler omuz hizasında (90°) olacak şekilde kasaya yerleştir." },
-              { label: "Adım 1", text: "Bir adım öne çık ve omuzlarını kulaklarına kaldırmadan göğsünü hafifçe öne bırak." },
-              { label: "Adım 2", text: "Küçük göğüs kasını açmak için ön kollarını omuz hizasının biraz yukarısına (120°) al." },
-              { label: "Adım 3", text: "Belini çukurlaştırmadan kürek kemiklerini arkada birbirine yaklaştırarak 45 saniye bekle." }
-            ]
-          },
-          {
-            title: "Dead Bug — Aktif Core",
-            target: "Derin Karın & Pelvik Kontrol",
-            reps: "8 tekrar / taraf",
-            breath: "Uzanırken Nefes Ver",
-            duration: 120,
-            image: "./assets/4_dead_bug.png",
-            fallbackKey: "dead_bug",
-            steps: [
-              { label: "Başlangıç", text: "Sırtüstü yat, kolların yukarıda ve dizlerin 90 derece bükülü şekilde havada olsun." },
-              { label: "Adım 1", text: "Nefes vererek bel boşluğunu yere tamamen mühürle; hareket boyunca beli yerden kaldırma." },
-              { label: "Adım 2", text: "Sağ kolunu başının gerisine, sol bacağını yere paralel olacak şekilde yavaşça uzat." },
-              { label: "Adım 3", text: "Kontrollü biçimde başlangıca dön ve çapraz kol-bacak ikilisiyle aynı akışı uygula." }
-            ]
-          },
-          {
-            title: "Wall Angel & Chin Tuck",
-            target: "Üst Sırt & Derin Boyun",
-            reps: "10 yavaş tekrar",
-            breath: "Yukarı Kayarken Ver",
-            duration: 90,
-            image: "./assets/5_wall_angel_chin_tuck.png",
-            fallbackKey: "wall_angel",
-            steps: [
-              { label: "Başlangıç", text: "Topukların duvardan 10–12 cm önde; kalçanı, sırtını ve başının arkasını duvara yasla." },
-              { label: "Adım 1", text: "Çeneni yatay düzlemde geriye çek (Chin Tuck) ve kollarını W formunda duvara değdir." },
-              { label: "Adım 2", text: "El bilekleri ve dirseklerin duvardaki temasını bozmadan kollarını yukarı Y formuna kaydır." },
-              { label: "Adım 3", text: "Kürek kemiklerini aşağı ve birbirine çekerek kollarını kontrollü şekilde W konumuna indir." }
-            ]
-          },
-          {
-            title: "Yüzüstü Y-T-W Kaldırış",
-            target: "Rhomboid & Alt Trapez",
-            reps: "6 tekrar her harf",
-            breath: "Kaldırırken Nefes Ver",
-            duration: 90,
-            image: "./assets/6_yuzustu_ytw.png",
-            fallbackKey: "prone_ytw",
-            steps: [
-              { label: "Başlangıç", text: "Yüzüstü uzan, alnını hafifçe yere veya havluya yasla; belini korumak için kalçanı hafif sık." },
-              { label: "Adım 1", text: "Başparmakların yukarıyı gösterecek şekilde kollarını Y açısında yerden 5 cm kaldır." },
-              { label: "Adım 2", text: "Kollarını yanlara T açısında açarak kürek kemiklerini birbirine doğru sıkıştır." },
-              { label: "Adım 3", text: "Dirseklerini bükerek W formunda omuz başlarını geriye al ve 2 saniye sabit tut." }
-            ]
-          }
-        ]
-      },
-      {
-        id: "desk-reset-3m",
-        title: "3 Dk Masa Başı",
-        exercises: [
-          {
-            title: "Oturarak Chin Tuck & Uzama",
-            target: "Derin Boyun Fleksörleri",
-            reps: "10 tekrar × 3 sn",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 90,
-            image: "./assets/7_oturarak_chin_tuck.png",
-            fallbackKey: "seated_chin_tuck",
-            steps: [
-              { label: "Başlangıç", text: "Sandalyede dik otur, ayak tabanlarını yere bas ve ekran hizasında karşıya bak." },
-              { label: "Adım 1", text: "Başını öne eğmeden çeneni geriye çek ve ensendeki sıkışmayı azalt." },
-              { label: "Adım 2", text: "Başının tepesinden tavana uzayarak 3 saniye bekle ve yavaşça gevşe." }
-            ]
-          },
-          {
-            title: "Kapı Eşiği Hızlı Açılış",
-            target: "Göğüs & Ön Omuz",
-            reps: "45 sn bekleme",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 90,
-            image: "./assets/3_kapi_esigi_gogus.png",
-            fallbackKey: "doorway_pec",
-            steps: [
-              { label: "Başlangıç", text: "Ayağa kalk ve kapı kasasına ön kollarını 90 derece açıyla yerleştir." },
-              { label: "Adım 1", text: "Göğsünü hafifçe öne bırakıp köprücük kemiklerini iki yana genişlet." },
-              { label: "Adım 2", text: "Omuzlarını aşağıda tutarak derin nefeslerle göğüs önünü gevşet." }
-            ]
-          }
-        ]
-      },
-      {
-        id: "evening-unwind-5m",
-        title: "5 Dk Akşam Rahatlama",
-        exercises: [
-          {
-            title: "Kedi-İnek & Torakal Akış",
-            target: "Omurga Mobilitesi",
-            reps: "8 akış döngüsü",
-            breath: "4 sn Al • 6 sn Ver",
-            duration: 120,
-            image: "./assets/8_kedi_inek_akis.png",
-            fallbackKey: "cat_cow",
-            steps: [
-              { label: "Başlangıç", text: "El bileklerin omuz, dizlerin kalça altında olacak şekilde dört ayak pozisyonu al." },
-              { label: "Adım 1", text: "Nefes verirken sırtını tavana doğru kamburlaştır ve başını hafifçe içeri bırak." },
-              { label: "Adım 2", text: "Nefes alırken göğüs kafesini yumuşakça aç ve leğen kemiğini nötr hizaya getir." }
-            ]
-          },
-          {
-            title: "Yan Yatış Open Book",
-            target: "Torakal Rotasyon & Göğüs",
-            reps: "6 tekrar / taraf",
-            breath: "Açılırken Nefes Ver",
-            duration: 120,
-            image: "./assets/9_yan_yatis_open_book.png",
-            fallbackKey: "open_book",
-            steps: [
-              { label: "Başlangıç", text: "Yan yat, üstteki dizini 90 derece büküp yere koy; iki kolunu önde birleştir." },
-              { label: "Adım 1", text: "Nefes verirken üstteki kolunu kitap kapağı gibi açarak diğer yana doğru uzat." },
-              { label: "Adım 2", text: "Bakışlarınla elini takip ederek göğüs kafesinin rotasyonunu hisset ve geri dön." }
-            ]
-          }
-        ]
-      }
-    ];
-
-    const ROADMAP_WEEKS = [
-      {
-        week: 1,
-        badge: "1. Hafta • Motor Kontrol",
-        title: "1. Hafta: Nötr Eksen & Pelvik Farkındalık",
-        desc: "Bel boşluğunu yere mühürleme ve derin karın-diyafram bağlantısını kurma.",
-        criteria: "Kriter: 90/90 nefes ve Dead Bug sırasında bel zeminle temasını hiç kaybetmemeli."
-      },
-      {
-        week: 2,
-        badge: "2. Hafta • Mobilite Açılımı",
-        title: "2. Hafta: Ön Zincir Gevşetme & Torakal Açılış",
-        desc: "Kısalmış kalça fleksörleri ve göğüs kaslarını açarak omuz başlarını geriye alma.",
-        criteria: "Kriter: Kapı eşiği ve kalça fleksörü esnetmelerinde bel çukurlaşmadan 45 sn kalabilme."
-      },
-      {
-        week: 3,
-        badge: "3. Hafta • İzometrik Güç",
-        title: "3. Hafta: İzometrik Dayanıklılık & Skapular Kontrol",
-        desc: "Wall Angel ve Y-T-W tepe noktalarında 3 saniye sabit sıkıştırma ile postural güç artışı.",
-        criteria: "Kriter: Wall Angel kayışında el bilekleri ve dirsekler duvardan ayrılmadan 10 tekrar."
-      },
-      {
-        week: 4,
-        badge: "4. Hafta • Otomatik Hiza",
-        title: "4. Hafta: Otomatik Duruş Hafızası",
-        desc: "Gün içi 45 dakikalık mikro molalarla omurganın nötr hizayı gün boyu koruması.",
-        criteria: "Kriter: Haftada en az 5 gün 10 dk tam akış + günde 3 postür durağı tamamlanması."
-      }
-    ];
-
-    /**
-     * =========================================================================
-     * 2. PARCHMENT ANATOMICAL SVG FALLBACK GENERATOR
-     *    Renders cleanly in browser previews when ./assets/*.png are not yet on disk.
-     * =========================================================================
-     */
-    function buildParchmentFallbackSVG(key) {
-      const ink = "#2A2623";
-      const soft = "#6B645D";
-      const skin = "#F7F3EA";
-      const shorts = "#9BA6B2";
-      const terra = "#D86850";
-      const line = "#E6E0D2";
-
-      let grid = "";
-      for (let x = 24; x <= 336; x += 26) {
-        grid += `<line x1="${x}" y1="0" x2="${x}" y2="240" stroke="${line}" stroke-width="1" />`;
-      }
-
-      const shapes = {
-        supine_90_90: `
-          <circle cx="62" cy="156" r="15" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M77 154 C112 142 150 143 184 150 L184 170 Q135 172 77 168 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <ellipse cx="152" cy="158" rx="22" ry="8" fill="${terra}" fill-opacity="0.35" />
-          <rect x="183" y="148" width="36" height="22" rx="4" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M214 148 L256 102 L296 168 L314 168" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M214 148 L256 102 L296 168 L314 168" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M132 124 Q146 114 160 124" fill="none" stroke="${soft}" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M162 178 v18 M180 178 v20 M198 178 v18" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" />
-        `,
-        hip_flexor: `
-          <path d="M168 134 L144 188 L88 192" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M168 134 L144 188 L88 192" fill="none" stroke="${skin}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M186 132 L242 132 L242 192 L258 192" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M186 132 L242 132 L242 192 L258 192" fill="none" stroke="${skin}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-          <rect x="164" y="118" width="28" height="24" rx="4" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <ellipse cx="174" cy="138" rx="16" ry="8" fill="${terra}" fill-opacity="0.38" />
-          <rect x="166" y="66" width="24" height="52" rx="8" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <circle cx="179" cy="42" r="14" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M138 124 A13 13 0 1 1 128 138" fill="none" stroke="${ink}" stroke-width="1.7" />
-        `,
-        doorway_pec: `
-          <line x1="96" y1="22" x2="96" y2="210" stroke="${ink}" stroke-width="2" />
-          <line x1="264" y1="22" x2="264" y2="210" stroke="${ink}" stroke-width="2" />
-          <circle cx="180" cy="40" r="14" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M154 66 L206 66 L200 124 L160 124 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <polygon points="158,72 178,78 175,96 160,88" fill="${terra}" fill-opacity="0.4" />
-          <polygon points="202,72 182,78 185,96 200,88" fill="${terra}" fill-opacity="0.4" />
-          <path d="M154 70 L98 86 L98 46 M206 70 L262 86 L262 46" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M154 70 L98 86 L98 46 M206 70 L262 86 L262 46" fill="none" stroke="${skin}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          <rect x="160" y="124" width="40" height="28" rx="3" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M168 152 L166 206 M192 152 L194 206" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
-          <path d="M168 152 L166 206 M192 152 L194 206" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
-        `,
-        dead_bug: `
-          <circle cx="62" cy="166" r="15" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M78 164 C112 154 152 154 184 158 L184 180 L78 180 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <rect x="132" y="158" width="48" height="20" rx="5" fill="${terra}" fill-opacity="0.35" />
-          <rect x="184" y="154" width="36" height="26" rx="4" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M214 156 L270 94 M218 168 L314 172" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
-          <path d="M214 156 L270 94 M218 168 L314 172" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
-          <path d="M110 162 L54 148 M112 162 L112 104" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M110 162 L54 148 M112 162 L112 104" stroke="${skin}" stroke-width="3.2" stroke-linecap="round" />
-        `,
-        wall_angel: `
-          <line x1="118" y1="18" x2="118" y2="206" stroke="${soft}" stroke-width="1.5" stroke-dasharray="4 3" />
-          <circle cx="182" cy="42" r="14" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <rect x="173" y="56" width="16" height="14" fill="${terra}" fill-opacity="0.4" />
-          <path d="M156 72 L206 72 L200 128 L162 128 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <polygon points="164,80 198,80 181,114" fill="${terra}" fill-opacity="0.35" />
-          <path d="M156 76 L130 56 L128 30 M206 76 L232 56 L234 30" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M156 76 L130 56 L128 30 M206 76 L232 56 L234 30" fill="none" stroke="${skin}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          <rect x="162" y="128" width="38" height="28" rx="3" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M170 156 L174 206 M192 156 L196 206" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
-          <path d="M170 156 L174 206 M192 156 L196 206" stroke="${skin}" stroke-width="3.8" stroke-linecap="round" />
-          <text x="106" y="96" fill="${ink}" font-size="14" font-weight="800">W</text>
-          <text x="242" y="42" fill="${ink}" font-size="14" font-weight="800">Y</text>
-        `,
-        prone_ytw: `
-          <path d="M40 162 L140 150 L142 164 L42 166 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <rect x="138" y="144" width="34" height="20" rx="4" fill="${shorts}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M172 145 L246 142 L246 162 L172 164 Z" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <polygon points="196,144 234,143 216,156" fill="${terra}" fill-opacity="0.4" />
-          <circle cx="264" cy="146" r="14" fill="${skin}" stroke="${ink}" stroke-width="1.8" />
-          <path d="M234 148 L308 140" stroke="${ink}" stroke-width="7" stroke-linecap="round" />
-          <path d="M234 148 L308 140" stroke="${skin}" stroke-width="3.6" stroke-linecap="round" />
-          <text x="304" y="116" fill="${ink}" font-size="15" font-weight="800">Y • T • W</text>
-        `
-      };
-
-      const body = shapes[key] || shapes.wall_angel;
-      return `<svg viewBox="0 0 360 220" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-        <rect width="360" height="220" fill="#F6F3EB" />
-        ${grid}
-        ${body}
-      </svg>`;
-    }
-
-    function handleSketchImgError(imgEl, fallbackKey) {
-      if (!imgEl || !imgEl.parentElement) return;
-      imgEl.style.display = "none";
-      const holder = document.createElement("div");
-      holder.style.width = "100%";
-      holder.style.height = "100%";
-      holder.innerHTML = buildParchmentFallbackSVG(fallbackKey);
-      imgEl.parentElement.appendChild(holder);
-    }
-
-    /**
-     * =========================================================================
-     * 3. STATE MANAGEMENT & LOCALSTORAGE SYNC
-     * =========================================================================
-     */
-    const STORAGE_KEY = "alignflow_prod_v1";
-
-    function getTodayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.habits) && Array.isArray(parsed.completedDates)) {
-            return {
-              habits: parsed.habits,
-              completedDates: parsed.completedDates,
-              soundOn: parsed.soundOn !== false
-            };
-          }
+    /* =========================================================================
+       1. LOCAL ASSET FALLBACK (.png -> .jpeg -> .jpg + CLEAN MISSING HANDLER)
+       ========================================================================= */
+    function imgFallback(img) {
+      const tried = Number(img.dataset.tried || 0);
+      if (tried === 0 && img.src.endsWith(".png")) {
+        img.dataset.tried = "1";
+        img.src = img.src.replace(/\.png$/, ".jpeg");
+      } else if (tried === 1 && img.src.endsWith(".jpeg")) {
+        img.dataset.tried = "2";
+        img.src = img.src.replace(/\.jpeg$/, ".jpg");
+      } else {
+        img.style.display = "none";
+        const parent = img.parentElement;
+        if (parent && !parent.querySelector(".img-missing-note")) {
+          const note = document.createElement("div");
+          note.className = "img-missing-note";
+          note.textContent = img.alt || "AlignFlow";
+          parent.appendChild(note);
         }
-      } catch (_) {}
-      return {
+      }
+    }
+
+    function resetImgElement(img, src, alt) {
+      const parent = img.parentElement;
+      if (parent) {
+        const oldNote = parent.querySelector(".img-missing-note");
+        if (oldNote) oldNote.remove();
+      }
+      img.style.display = "";
+      img.dataset.tried = "0";
+      img.src = src;
+      img.alt = alt;
+    }
+
+    function haptic() {
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
+    }
+
+    /* =========================================================================
+       2. COMPLETE TURKISH & ENGLISH LOCALIZATION + ALL 3 ROUTINES (10 EXERCISES)
+       ========================================================================= */
+    const I18N = {
+      tr: {
+        docTitle: "AlignFlow — Postür & Omurga Hizalama",
+        phasePill: "Hafta 1 • Motor Kontrol",
+        todayTitleHTML: "<em>Omurga</em> &amp; Pelvis Dengesi",
+        heroBadge: "10 Dakika • Ekipmansız",
+        heroTitle: "10 Dk Tüm Zincir Akışı",
+        heroDesc: "Anterior pelvic tilt, içe dönük omuz ve öne uzanan baş duruşunu tek seansta dengeler.",
+        startFlow: "Akışı Başlat",
+        microTitle: "45 Dk Mikro Mola",
+        microSub: "Oturma kilitlenmesini önlemek için her 45 dakikada bir 60 sn ayağa kalk.",
+        arcSub: "Mola",
+        soundOn: "Ses: Açık",
+        soundOff: "Ses: Kapalı",
+        start: "Başlat",
+        pause: "Durdur",
+        reset: "Sıfırla",
+        microAlert: "45 dakika doldu! Kısa bir mola verip omurganı hizala.",
+        routineDoneToast: "✓ Rutin tamamlandı ve günlük seriye eklendi!",
+        focusTabs: {
+          "full-chain-10m": "Tüm Zincir",
+          "desk-reset-3m": "Boyun & Göğüs",
+          "evening-unwind-5m": "Omurga & Bel"
+        },
+        backRoutines: "‹ Rutinler",
+        habitsTitle: "Gün İçi Postür Durakları",
+        leftPrefix: "Kalan",
         habits: [
-          { id: "h1", title: "Göz-Boyun Sıfırlaması (Uzak Bakış)", time: "11:30", done: false },
-          { id: "h2", title: "Görünmez Pelvis Ayarı", time: "14:30", done: false },
-          { id: "h3", title: "Kapı Eşiği Göğüs Esnetme", time: "17:30", done: false }
+          { id: "h1", title: "Göz-Boyun Sıfırlaması (Uzak Bakış)", time: "11:30" },
+          { id: "h2", title: "Görünmez Pelvis Ayarı", time: "14:30" },
+          { id: "h3", title: "Kapı Eşiği Göğüs Esnetme", time: "17:30" }
         ],
-        completedDates: [],
-        soundOn: true
-      };
-    }
+        cueTag: "GÜNLÜK İSKELET KOMUTU",
+        cueText: "Omuzlarını geriye sıkma; <strong>köprücük kemiklerini iki yana genişlet</strong> ve başının tepesinden tavana doğru uza.",
+        breathTitle: "Nefes Ritmi",
+        prevStep: "‹ Önceki",
+        nextStep: "Sonraki Adım ›",
+        nextExercise: "Sonraki Hareket ›",
+        finishRoutine: "Rutini Tamamla ✓",
+        calTag: "TAKVİM & SERİ",
+        streakPrefix: "Seri",
+        dayUnit: "Gün",
+        weekdays: ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+        dayNames: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"],
+        months: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+        monthDoneLabel: "Bu ay tamamlanan gün",
+        planTitle: "4 Haftalık İyileşme Planı",
+        w1Title: "1–2. Hafta: Nötr Eksen & Motor Kontrol",
+        w1Desc: "Bel boşluğunu yere mühürleme, kalça fleksörü açma ve derin boyun aktivasyonu.",
+        w2Title: "3. Hafta: İzometrik Dayanıklılık",
+        w2Desc: "Tepe noktalarında 3 saniye sabit kasılma ve kontrollü nefes geçişleri.",
+        w3Title: "4. Hafta: Otomatik Duruş Hafızası",
+        w3Desc: "Gün içi mikro molalarla omurganın nötr hizayı koruma süresi artar.",
+        markDoneBtn: "Bugünü Tamamlandı İşaretle",
+        navToday: "Bugün",
+        navRoutines: "Rutinler",
+        navProgress: "İlerleme",
+        routines: [
+          {
+            id: "full-chain-10m",
+            title: "10 Dk Tüm Zincir",
+            meta: "10 DK • 6 HAREKET",
+            summary: "Pelvis, göğüs kafesi ve boyun zincirini baştan sona dengeler.",
+            previewImage: "./assets/1_nefes_pelvik_tilt.png",
+            exercises: [
+              {
+                title: "90/90 Nefes ve Pelvik Tilt",
+                target: "Pelvis & Diyafram",
+                reps: "10 derin nefes",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 90,
+                image: "./assets/1_nefes_pelvik_tilt.png",
+                steps: [
+                  { label: "Başlangıç", text: "Sırtüstü yat, dizlerini bük ve ayaklarını yere bas. Bel altında doğal kavis varken omuzlarını gevşet." },
+                  { label: "Adım 1", text: "Burnundan 4 saniye nefes al; alt kaburgalarının yanlara ve sırt arkasına genişlediğini hisset." },
+                  { label: "Adım 2", text: "Ağzından 6 saniye üflerken alt kaburgaları indir ve belini yere tamamen bastır." },
+                  { label: "Adım 3", text: "Bel zeminle temasını koruyarak 2 saniye bekle ve yavaşça başlangıç pozisyonuna dön." }
+                ]
+              },
+              {
+                title: "Kalça Fleksörü Esnetme",
+                target: "İliopsoas & Ön Kalça",
+                reps: "45 sn / taraf",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 90,
+                image: "./assets/2_kalca_fleksoru.png",
+                steps: [
+                  { label: "Başlangıç", text: "Bir dizin yerde, diğer ayağın önde 90 derece açıyla diz üstü çök; gövdeni dik tut." },
+                  { label: "Adım 1", text: "Öne eğilmeden önce kemer tokanı yukarı çevirir gibi leğen kemiğini geriye/içeri yuvarla." },
+                  { label: "Adım 2", text: "Belini çukurlaştırmadan kalçanı 3–5 cm öne kaydırarak kasık önündeki gerilimi bul." },
+                  { label: "Adım 3", text: "Aynı taraftaki kolunu tavana uzatarak sakin nefeslerle 45 saniye boyunca esnemeyi sürdür." }
+                ]
+              },
+              {
+                title: "Kapı Eşiği Göğüs Esnetme",
+                target: "Pectoralis Major / Minor",
+                reps: "45 sn × 2 açı",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 90,
+                image: "./assets/3_kapi_esigi_gogus.png",
+                steps: [
+                  { label: "Başlangıç", text: "Kapı eşiğinde dur, ön kollarını dirsekler omuz hizasında (90°) olacak şekilde kasaya yerleştir." },
+                  { label: "Adım 1", text: "Bir adım öne çık ve omuzlarını kulaklarına kaldırmadan göğsünü hafifçe öne bırak." },
+                  { label: "Adım 2", text: "Küçük göğüs kasını açmak için ön kollarını omuz hizasının biraz yukarısına (120°) al." },
+                  { label: "Adım 3", text: "Belini çukurlaştırmadan kürek kemiklerini arkada birbirine yaklaştırarak 45 saniye bekle." }
+                ]
+              },
+              {
+                title: "Dead Bug — Aktif Core",
+                target: "Derin Karın & Pelvik Kontrol",
+                reps: "8 tekrar / taraf",
+                breath: "Uzanırken Nefes Ver",
+                duration: 120,
+                image: "./assets/4_dead_bug.png",
+                steps: [
+                  { label: "Başlangıç", text: "Sırtüstü yat, kolların yukarıda ve dizlerin 90 derece bükülü şekilde havada olsun." },
+                  { label: "Adım 1", text: "Nefes vererek bel boşluğunu yere tamamen mühürle; hareket boyunca beli yerden kaldırma." },
+                  { label: "Adım 2", text: "Sağ kolunu başının gerisine, sol bacağını yere paralel olacak şekilde yavaşça uzat." },
+                  { label: "Adım 3", text: "Kontrollü biçimde başlangıca dön ve çapraz kol-bacak ikilisiyle aynı akışı uygula." }
+                ]
+              },
+              {
+                title: "Wall Angel & Chin Tuck",
+                target: "Üst Sırt & Derin Boyun",
+                reps: "10 yavaş tekrar",
+                breath: "Yukarı Kayarken Ver",
+                duration: 90,
+                image: "./assets/5_wall_angel_chin_tuck.png",
+                steps: [
+                  { label: "Başlangıç", text: "Topukların duvardan 10–12 cm önde; kalçanı, sırtını ve başının arkasını duvara yasla." },
+                  { label: "Adım 1", text: "Çeneni yatay düzlemde geriye çek (Chin Tuck) ve kollarını W formunda duvara değdir." },
+                  { label: "Adım 2", text: "El bilekleri ve dirseklerin duvardaki temasını bozmadan kollarını yukarı Y formuna kaydır." },
+                  { label: "Adım 3", text: "Kürek kemiklerini aşağı ve birbirine çekerek kollarını kontrollü şekilde W konumuna indir." }
+                ]
+              },
+              {
+                title: "Yüzüstü Y-T-W Kaldırış",
+                target: "Rhomboid & Alt Trapez",
+                reps: "6 tekrar her harf",
+                breath: "Kaldırırken Nefes Ver",
+                duration: 90,
+                image: "./assets/6_yuzustu_ytw.png",
+                steps: [
+                  { label: "Başlangıç", text: "Yüzüstü uzan, alnını hafifçe yere veya havluya yasla; belini korumak için kalçanı hafif sık." },
+                  { label: "Adım 1", text: "Başparmakların yukarıyı gösterecek şekilde kollarını Y açısında yerden 5 cm kaldır." },
+                  { label: "Adım 2", text: "Kollarını yanlara T açısında açarak kürek kemiklerini birbirine doğru sıkıştır." },
+                  { label: "Adım 3", text: "Dirseklerini bükerek W formunda omuz başlarını geriye al ve 2 saniye sabit tut." }
+                ]
+              }
+            ]
+          },
+          {
+            id: "desk-reset-3m",
+            title: "3 Dk Masa Başı",
+            meta: "3 DK • 2 HAREKET",
+            summary: "Ekran başında öne düşen boynu ve kapanan göğsü hızla açar.",
+            previewImage: "./assets/7_oturarak_chin_tuck.png",
+            exercises: [
+              {
+                title: "Oturarak Chin Tuck & Uzama",
+                target: "Derin Boyun Fleksörleri",
+                reps: "10 tekrar × 3 sn",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 90,
+                image: "./assets/7_oturarak_chin_tuck.png",
+                steps: [
+                  { label: "Başlangıç", text: "Sandalyede dik otur, ayak tabanlarını yere bas ve ekran hizasında karşıya bak." },
+                  { label: "Adım 1", text: "Başını öne eğmeden çeneni geriye çek ve ensendeki sıkışmayı azalt." },
+                  { label: "Adım 2", text: "Başının tepesinden tavana uzayarak 3 saniye bekle ve yavaşça gevşe." }
+                ]
+              },
+              {
+                title: "Kapı Eşiği Hızlı Açılış",
+                target: "Göğüs & Ön Omuz",
+                reps: "45 sn bekleme",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 90,
+                image: "./assets/3_kapi_esigi_gogus.png",
+                steps: [
+                  { label: "Başlangıç", text: "Ayağa kalk ve kapı kasasına ön kollarını 90 derece açıyla yerleştir." },
+                  { label: "Adım 1", text: "Göğsünü hafifçe öne bırakıp köprücük kemiklerini iki yana genişlet." },
+                  { label: "Adım 2", text: "Omuzlarını aşağıda tutarak derin nefeslerle göğüs önünü gevşet." }
+                ]
+              }
+            ]
+          },
+          {
+            id: "evening-unwind-5m",
+            title: "5 Dk Akşam Rahatlama",
+            meta: "5 DK • 2 HAREKET",
+            summary: "Gün boyu biriken sırt sertliğini yumuşatır ve omurgayı rahatlatır.",
+            previewImage: "./assets/8_kedi_inek_akis.png",
+            exercises: [
+              {
+                title: "Kedi-İnek & Torakal Akış",
+                target: "Omurga Mobilitesi",
+                reps: "8 akış döngüsü",
+                breath: "4 sn Al • 6 sn Ver",
+                duration: 120,
+                image: "./assets/8_kedi_inek_akis.png",
+                steps: [
+                  { label: "Başlangıç", text: "El bileklerin omuz, dizlerin kalça altında olacak şekilde dört ayak pozisyonu al." },
+                  { label: "Adım 1", text: "Nefes verirken sırtını tavana doğru kamburlaştır ve başını hafifçe içeri bırak." },
+                  { label: "Adım 2", text: "Nefes alırken göğüs kafesini yumuşakça aç ve leğen kemiğini nötr hizaya getir." }
+                ]
+              },
+              {
+                title: "Yan Yatış Open Book",
+                target: "Torakal Rotasyon & Göğüs",
+                reps: "6 tekrar / taraf",
+                breath: "Açılırken Nefes Ver",
+                duration: 120,
+                image: "./assets/9_yan_yatis_open_book.png",
+                steps: [
+                  { label: "Başlangıç", text: "Yan yat, üstteki dizini 90 derece büküp yere koy; iki kolunu önde birleştir." },
+                  { label: "Adım 1", text: "Nefes verirken üstteki kolunu kitap kapağı gibi açarak diğer yana doğru uzat." },
+                  { label: "Adım 2", text: "Bakışlarınla elini takip ederek göğüs kafesinin rotasyonunu hisset ve geri dön." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
 
-    let state = loadState();
-
-    function persist() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    function getStreakCount() {
-      const set = new Set(state.completedDates);
-      let streak = 0;
-      const d = new Date();
-      if (!set.has(getTodayISO())) {
-        d.setDate(d.getDate() - 1);
+      en: {
+        docTitle: "AlignFlow — Posture & Spinal Alignment",
+        phasePill: "Week 1 • Motor Control",
+        todayTitleHTML: "<em>Spine</em> &amp; Pelvis Balance",
+        heroBadge: "10 Minutes • No Equipment",
+        heroTitle: "10-Min Full Chain Flow",
+        heroDesc: "Rebalances anterior pelvic tilt, rounded shoulders, and forward head posture in one session.",
+        startFlow: "Start Flow",
+        microTitle: "45-Min Micro-Break",
+        microSub: "Stand up for 60 seconds every 45 minutes to prevent prolonged sitting stiffness.",
+        arcSub: "Break",
+        soundOn: "Sound: On",
+        soundOff: "Sound: Off",
+        start: "Start",
+        pause: "Pause",
+        reset: "Reset",
+        microAlert: "45 minutes are up! Take a short break and reset your posture.",
+        routineDoneToast: "✓ Routine completed and logged to your daily streak!",
+        focusTabs: {
+          "full-chain-10m": "Full Chain",
+          "desk-reset-3m": "Neck & Chest",
+          "evening-unwind-5m": "Spine & Back"
+        },
+        backRoutines: "‹ Routines",
+        habitsTitle: "Daily Posture Checkpoints",
+        leftPrefix: "Left",
+        habits: [
+          { id: "h1", title: "Eye-Neck Reset (Distant Gaze)", time: "11:30" },
+          { id: "h2", title: "Subtle Pelvic Tuck Reset", time: "14:30" },
+          { id: "h3", title: "Doorway Chest Opener", time: "17:30" }
+        ],
+        cueTag: "DAILY SKELETAL CUE",
+        cueText: "Do not pinch your shoulders back; <strong>widen your collarbones apart</strong> and lengthen through the crown of your head.",
+        breathTitle: "Breathing Rhythm",
+        prevStep: "‹ Prev",
+        nextStep: "Next Step ›",
+        nextExercise: "Next Exercise ›",
+        finishRoutine: "Complete Routine ✓",
+        calTag: "CALENDAR & STREAK",
+        streakPrefix: "Streak",
+        dayUnit: "Days",
+        weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        dayNames: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        monthDoneLabel: "Completed days this month",
+        planTitle: "4-Week Recovery Plan",
+        w1Title: "Weeks 1–2: Neutral Axis & Motor Control",
+        w1Desc: "Sealing the lumbar arch to the floor, opening hip flexors, and activating deep neck flexors.",
+        w2Title: "Week 3: Isometric Endurance",
+        w2Desc: "Holding 3-second isometric contractions at end ranges with controlled breath transitions.",
+        w3Title: "Week 4: Automatic Postural Memory",
+        w3Desc: "Maintaining neutral spinal alignment effortlessly through daily micro-breaks.",
+        markDoneBtn: "Mark Today Complete",
+        navToday: "Today",
+        navRoutines: "Routines",
+        navProgress: "Progress",
+        routines: [
+          {
+            id: "full-chain-10m",
+            title: "10-Min Full Chain",
+            meta: "10 MIN • 6 MOVES",
+            summary: "Rebalances pelvis, ribcage, and cervical alignment from ground up.",
+            previewImage: "./assets/1_nefes_pelvik_tilt.png",
+            exercises: [
+              {
+                title: "90/90 Breathing & Pelvic Tilt",
+                target: "Pelvis & Diaphragm",
+                reps: "10 deep breaths",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 90,
+                image: "./assets/1_nefes_pelvik_tilt.png",
+                steps: [
+                  { label: "Start", text: "Lie on your back with knees bent and feet flat on the floor. Keep shoulders relaxed with a natural lower-back curve." },
+                  { label: "Step 1", text: "Inhale through your nose for 4 seconds, feeling your lower ribs expand laterally and into the floor." },
+                  { label: "Step 2", text: "Exhale for 6 seconds through pursed lips, dropping the lower ribs and pressing your lower back flat to the floor." },
+                  { label: "Step 3", text: "Hold full lumbar contact for 2 seconds, then slowly return to the starting position." }
+                ]
+              },
+              {
+                title: "Half-Kneeling Hip Flexor Stretch",
+                target: "Iliopsoas & Front Hip",
+                reps: "45s / side",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 90,
+                image: "./assets/2_kalca_fleksoru.png",
+                steps: [
+                  { label: "Start", text: "Kneel on one knee with your front foot planted at a 90-degree angle and torso upright." },
+                  { label: "Step 1", text: "Before shifting forward, tuck your pelvis under as if curling your belt buckle upward." },
+                  { label: "Step 2", text: "Glide your hips 3–5 cm forward without arching your lower back until you feel a stretch at the front hip." },
+                  { label: "Step 3", text: "Reach the same-side arm overhead and hold with calm breaths for 45 seconds." }
+                ]
+              },
+              {
+                title: "Doorway Pectoral Stretch",
+                target: "Pectoralis Major / Minor",
+                reps: "45s × 2 angles",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 90,
+                image: "./assets/3_kapi_esigi_gogus.png",
+                steps: [
+                  { label: "Start", text: "Stand in a doorway and place your forearms against the frame with elbows at shoulder height (90°)." },
+                  { label: "Step 1", text: "Step gently forward and allow your chest to open without shrugging your shoulders toward your ears." },
+                  { label: "Step 2", text: "Slide your forearms slightly higher (120°) to target the deeper pectoralis minor fibers." },
+                  { label: "Step 3", text: "Keep your ribs down and draw your shoulder blades gently together for 45 seconds." }
+                ]
+              },
+              {
+                title: "Dead Bug — Active Core",
+                target: "Deep Core & Pelvic Control",
+                reps: "8 reps / side",
+                breath: "Exhale on Reach",
+                duration: 120,
+                image: "./assets/4_dead_bug.png",
+                steps: [
+                  { label: "Start", text: "Lie supine with arms reaching straight up and knees bent at 90 degrees in tabletop position." },
+                  { label: "Step 1", text: "Exhale to seal your lower back firmly into the floor; maintain this contact throughout." },
+                  { label: "Step 2", text: "Slowly extend your right arm overhead and left leg parallel to the floor without lifting your lumbar spine." },
+                  { label: "Step 3", text: "Return with control to tabletop and repeat with the opposite arm-leg pair." }
+                ]
+              },
+              {
+                title: "Wall Angel & Chin Tuck",
+                target: "Upper Back & Deep Neck",
+                reps: "10 slow reps",
+                breath: "Exhale Sliding Up",
+                duration: 90,
+                image: "./assets/5_wall_angel_chin_tuck.png",
+                steps: [
+                  { label: "Start", text: "Stand with heels 10–12 cm from a wall; rest your pelvis, upper back, and head against the wall." },
+                  { label: "Step 1", text: "Glide your chin straight back (Chin Tuck) and bring your arms into a W shape against the wall." },
+                  { label: "Step 2", text: "Keep wrists and elbows touching the wall as you slide your arms upward into a Y shape." },
+                  { label: "Step 3", text: "Draw your shoulder blades down and inward to return smoothly to the W position." }
+                ]
+              },
+              {
+                title: "Prone Y-T-W Raises",
+                target: "Rhomboids & Lower Traps",
+                reps: "6 reps per letter",
+                breath: "Exhale on Lift",
+                duration: 90,
+                image: "./assets/6_yuzustu_ytw.png",
+                steps: [
+                  { label: "Start", text: "Lie face down with forehead resting lightly on a folded towel; gently engage glutes to protect the lower back." },
+                  { label: "Step 1", text: "With thumbs pointing up, lift your arms 5 cm off the floor in a Y angle." },
+                  { label: "Step 2", text: "Open arms out to the sides in a T position, squeezing your shoulder blades together." },
+                  { label: "Step 3", text: "Bend elbows into a W shape, rolling shoulder heads back, and hold for 2 seconds." }
+                ]
+              }
+            ]
+          },
+          {
+            id: "desk-reset-3m",
+            title: "3-Min Desk Reset",
+            meta: "3 MIN • 2 MOVES",
+            summary: "Quickly releases forward neck tension and tight chest muscles at your desk.",
+            previewImage: "./assets/7_oturarak_chin_tuck.png",
+            exercises: [
+              {
+                title: "Seated Chin Tuck & Lengthen",
+                target: "Deep Neck Flexors",
+                reps: "10 reps × 3s",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 90,
+                image: "./assets/7_oturarak_chin_tuck.png",
+                steps: [
+                  { label: "Start", text: "Sit tall with feet flat on the floor and gaze level with your screen." },
+                  { label: "Step 1", text: "Draw your chin horizontally back without tilting your head down, decompressing the back of your neck." },
+                  { label: "Step 2", text: "Reach the crown of your head toward the ceiling for 3 seconds, then relax." }
+                ]
+              },
+              {
+                title: "Quick Doorway Chest Release",
+                target: "Chest & Front Shoulder",
+                reps: "45s hold",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 90,
+                image: "./assets/3_kapi_esigi_gogus.png",
+                steps: [
+                  { label: "Start", text: "Stand up and brace both forearms at 90 degrees against a doorframe." },
+                  { label: "Step 1", text: "Lean gently forward, widening your collarbones from side to side." },
+                  { label: "Step 2", text: "Keep shoulders relaxed down and breathe deeply to release chest tension." }
+                ]
+              }
+            ]
+          },
+          {
+            id: "evening-unwind-5m",
+            title: "5-Min Evening Unwind",
+            meta: "5 MIN • 2 MOVES",
+            summary: "Decompresses upper-back stiffness and restores fluid spinal rotation.",
+            previewImage: "./assets/8_kedi_inek_akis.png",
+            exercises: [
+              {
+                title: "Cat-Cow & Thoracic Flow",
+                target: "Spinal Mobility",
+                reps: "8 flow cycles",
+                breath: "4s Inhale • 6s Exhale",
+                duration: 120,
+                image: "./assets/8_kedi_inek_akis.png",
+                steps: [
+                  { label: "Start", text: "Come onto all fours with wrists under shoulders and knees under hips." },
+                  { label: "Step 1", text: "Exhale as you round your upper back toward the ceiling and drop your head gently." },
+                  { label: "Step 2", text: "Inhale as you soften your chest forward and return your pelvis to neutral." }
+                ]
+              },
+              {
+                title: "Side-Lying Open Book",
+                target: "Thoracic Rotation & Chest",
+                reps: "6 reps / side",
+                breath: "Exhale Opening",
+                duration: 120,
+                image: "./assets/9_yan_yatis_open_book.png",
+                steps: [
+                  { label: "Start", text: "Lie on your side with your top knee bent at 90 degrees on the floor and both arms stacked in front." },
+                  { label: "Step 1", text: "Exhale as you sweep your top arm open across your body toward the opposite side." },
+                  { label: "Step 2", text: "Follow your hand with your eyes to feel smooth thoracic rotation, then return." }
+                ]
+              }
+            ]
+          }
+        ]
       }
-      while (true) {
-        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        if (set.has(iso)) {
-          streak++;
-          d.setDate(d.getDate() - 1);
-        } else {
-          break;
-        }
-      }
-      return streak;
+    };
+
+    /* =========================================================================
+       3. STATE MANAGEMENT, SINGLE STAGE SWITCHER & RENDERERS
+       ========================================================================= */
+    const TODAY_ISO = new Date().toISOString().slice(0, 10);
+    const STORAGE_KEY = "alignflow_v7_state";
+    const TOTAL_MICRO_SEC = 45 * 60;
+    const ARC_CIRCUMFERENCE = 301.59; // 2 * pi * 48
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      lang: "tr",
+      habitsDone: { h1: false, h2: false, h3: false },
+      completedDates: [],
+      soundOn: true
+    };
+
+    if (!I18N[state.lang]) state.lang = "tr";
+
+    let routinesStage = "picker"; // "picker" (Stage A) | "player" (Stage B)
+    let activeRoutineId = "full-chain-10m";
+    let exIdx = 0;
+    let stepIdx = 0;
+    let microSec = TOTAL_MICRO_SEC;
+    let microInterval = null;
+    let exClockSec = 90;
+    let exClockInterval = null;
+    let toastTimeout = null;
+
+    function t() { return I18N[state.lang] || I18N.tr; }
+    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function showToast(msg) {
+      const bar = document.getElementById("toast-bar");
+      document.getElementById("toast-msg").textContent = msg;
+      bar.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4000);
     }
 
-    function getActiveRoadmapWeek() {
-      const total = state.completedDates.length;
-      if (total >= 21) return ROADMAP_WEEKS[3];
-      if (total >= 14) return ROADMAP_WEEKS[2];
-      if (total >= 7) return ROADMAP_WEEKS[1];
-      return ROADMAP_WEEKS[0];
+    function hideToast() { document.getElementById("toast-bar").classList.add("hidden"); }
+
+    function formatEditorialDate() {
+      const L = t();
+      const now = new Date();
+      const dayNum = now.getDate();
+      const monthName = L.months[now.getMonth()];
+      const dayName = L.dayNames[now.getDay()];
+      return state.lang === "en" ? `${dayName}, ${monthName} ${dayNum}` : `${dayNum} ${monthName}, ${dayName}`;
     }
 
-    /**
-     * =========================================================================
-     * 4. WEB AUDIO 528HZ HARMONIC CHIME, TOAST & CAPACITOR NOTIFICATIONS
-     * =========================================================================
-     */
+    function applyStaticLanguage() {
+      const L = t();
+      document.documentElement.lang = state.lang;
+      document.title = L.docTitle;
+
+      const sw = document.getElementById("lang-switch");
+      sw.dataset.lang = state.lang;
+      sw.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === state.lang);
+      });
+
+      document.getElementById("phase-pill").textContent = L.phasePill;
+      document.getElementById("lbl-today-date").textContent = formatEditorialDate();
+      document.getElementById("lbl-today-title").innerHTML = L.todayTitleHTML;
+      document.getElementById("lbl-hero-badge").textContent = L.heroBadge;
+      document.getElementById("lbl-hero-title").textContent = L.heroTitle;
+      document.getElementById("lbl-hero-desc").textContent = L.heroDesc;
+      document.getElementById("lbl-start-flow").textContent = L.startFlow;
+
+      document.getElementById("lbl-micro-title").textContent = L.microTitle;
+      document.getElementById("lbl-micro-sub").textContent = L.microSub;
+      document.getElementById("lbl-arc-sub").textContent = L.arcSub;
+      document.getElementById("sound-btn").textContent = state.soundOn ? L.soundOn : L.soundOff;
+      document.getElementById("micro-toggle").textContent = microInterval ? L.pause : L.start;
+      document.getElementById("micro-reset").textContent = L.reset;
+
+      document.getElementById("lbl-habits-title").textContent = L.habitsTitle;
+      document.getElementById("lbl-cue-tag").textContent = L.cueTag;
+      document.getElementById("lbl-cue-text").innerHTML = L.cueText;
+
+      document.querySelectorAll(".focus-tag-btn").forEach(btn => {
+        const fid = btn.dataset.focus;
+        if (L.focusTabs[fid]) btn.textContent = L.focusTabs[fid];
+      });
+      document.getElementById("stage-start-btn").textContent = L.startFlow;
+      document.getElementById("back-routines-btn").textContent = L.backRoutines;
+      document.getElementById("lbl-breath-title").textContent = L.breathTitle;
+      document.getElementById("prev-step-btn").textContent = L.prevStep;
+
+      document.getElementById("lbl-cal-tag").textContent = L.calTag;
+      document.getElementById("lbl-streak-prefix").textContent = L.streakPrefix;
+      document.getElementById("lbl-day-unit").textContent = L.dayUnit;
+      document.getElementById("cal-weekdays").innerHTML = L.weekdays.map(w => `<span>${w}</span>`).join("");
+      document.getElementById("lbl-month-done-label").textContent = L.monthDoneLabel;
+      document.getElementById("lbl-plan-title").textContent = L.planTitle;
+      document.getElementById("lbl-w1-title").textContent = L.w1Title;
+      document.getElementById("lbl-w1-desc").textContent = L.w1Desc;
+      document.getElementById("lbl-w2-title").textContent = L.w2Title;
+      document.getElementById("lbl-w2-desc").textContent = L.w2Desc;
+      document.getElementById("lbl-w3-title").textContent = L.w3Title;
+      document.getElementById("lbl-w3-desc").textContent = L.w3Desc;
+      document.getElementById("mark-done-btn").textContent = L.markDoneBtn;
+      document.getElementById("nav-today").textContent = L.navToday;
+      document.getElementById("nav-routines").textContent = L.navRoutines;
+      document.getElementById("nav-progress").textContent = L.navProgress;
+    }
+
+    function changeLanguage(lang) {
+      if (!I18N[lang] || state.lang === lang) return;
+      haptic();
+      state.lang = lang;
+      persist();
+      applyStaticLanguage();
+      renderToday();
+      renderRoutinesTab(false);
+      renderProgress();
+    }
+
+    function switchTab(tabName) {
+      haptic();
+      ["today", "routines", "progress"].forEach(name => {
+        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tabName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === tabName);
+      });
+
+      if (tabName === "today") renderToday();
+      if (tabName === "routines") renderRoutinesTab(false);
+      if (tabName === "progress") renderProgress();
+    }
+
+    function openExerciseAt(routineId, index) {
+      activeRoutineId = routineId;
+      exIdx = index;
+      stepIdx = 0;
+      routinesStage = "player";
+      switchTab("routines");
+    }
+
+    function startSelectedStageRoutine() {
+      haptic();
+      exIdx = 0;
+      stepIdx = 0;
+      routinesStage = "player";
+      renderRoutinesTab(false);
+    }
+
+    function returnToRoutinePicker() {
+      haptic();
+      clearInterval(exClockInterval);
+      exClockInterval = null;
+      routinesStage = "picker";
+      renderRoutinesTab(false);
+    }
+
+    function renderToday() {
+      const L = t();
+      const habits = L.habits;
+      const doneHabits = habits.filter(h => state.habitsDone[h.id]).length;
+      const routineDone = state.completedDates.includes(TODAY_ISO) ? 1 : 0;
+      const doneCount = doneHabits + routineDone;
+      const pct = Math.round((doneCount / 4) * 100);
+
+      document.getElementById("ring-pct").textContent = `%${pct}`;
+      document.getElementById("daily-score").textContent = `${doneCount} / 4`;
+      const ringCircumference = 144.51; // 2 * pi * 23
+      document.getElementById("ring-circle").style.strokeDashoffset = String(ringCircumference - (ringCircumference * pct) / 100);
+
+      const leftCount = habits.length - doneHabits;
+      document.getElementById("habits-left").textContent = `${L.leftPrefix}: ${leftCount}`;
+
+      document.getElementById("habits-container").innerHTML = habits.map(h => {
+        const isDone = !!state.habitsDone[h.id];
+        return `
+          <button type="button" class="pebble-token ${isDone ? "done" : ""}" onclick="toggleHabit('${h.id}')">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+              <span class="pebble-dot">${isDone ? "✓" : ""}</span>
+              <span style="font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${isDone ? "text-decoration:line-through; color:var(--muted);" : ""}">${h.title}</span>
+            </div>
+            <span class="mono muted" style="font-size:11.5px; font-weight:500; flex-shrink:0;">${h.time}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleHabit(id) {
+      haptic();
+      state.habitsDone[id] = !state.habitsDone[id];
+      persist();
+      if (state.habitsDone[id]) playChime();
+      renderToday();
+    }
+
     function playChime() {
       if (!state.soundOn) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        // Primary 528 Hz + gentle octave overtone (1056 Hz)
-        [528, 1056].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.18 : 0.05, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 1.3);
-        });
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.1);
       } catch (_) {}
-    }
-
-    function showToast(message) {
-      const host = document.getElementById("toast-host");
-      if (!host) return;
-      const el = document.createElement("div");
-      el.className = "toast-item";
-      el.innerHTML = `
-        <span>${message}</span>
-        <button type="button" onclick="this.parentElement.remove()" style="color:#A6ABA6; font-weight:700; padding:2px 6px;">✕</button>
-      `;
-      host.appendChild(el);
-      setTimeout(() => {
-        if (el.parentElement) el.remove();
-      }, 4200);
-    }
-
-    async function scheduleCapacitorNotification(title, body) {
-      try {
-        const LocalNotifications = window.Capacitor?.Plugins?.LocalNotifications;
-        if (LocalNotifications) {
-          const perm = await LocalNotifications.requestPermissions();
-          if (perm?.display === "granted") {
-            await LocalNotifications.schedule({
-              notifications: [{
-                id: Math.floor(Date.now() % 100000),
-                title,
-                body,
-                schedule: { at: new Date(Date.now() + 200) }
-              }]
-            });
-          }
-        } else if ("Notification" in window && Notification.permission === "granted") {
-          new Notification(title, { body });
-        }
-      } catch (_) {}
-    }
-
-    function testNotificationBell() {
-      if (!state.soundOn) {
-        state.soundOn = true;
-        persist();
-        syncSoundUI();
-      }
-      playChime();
-      showToast("🔔 528 Hz hatırlatma sesi aktif — 45 dk mikro mola bildirimleri hazır.");
-      scheduleCapacitorNotification("AlignFlow Postür Hatırlatıcı", "Omuzlarını gevşet, çeneni hafifçe geriye hizala.");
     }
 
     function toggleSound() {
+      haptic();
+      const L = t();
       state.soundOn = !state.soundOn;
+      document.getElementById("sound-btn").textContent = state.soundOn ? L.soundOn : L.soundOff;
       persist();
-      syncSoundUI();
-      if (state.soundOn) {
-        playChime();
-        showToast("Sesli uyarılar açıldı.");
-      } else {
-        showToast("Sesli uyarılar kapatıldı.");
-      }
-    }
-
-    function syncSoundUI() {
-      const btn = document.getElementById("sound-btn");
-      const dot = document.getElementById("header-bell-dot");
-      if (btn) btn.textContent = `Ses: ${state.soundOn ? "Açık" : "Kapalı"}`;
-      if (dot) dot.style.opacity = state.soundOn ? "1" : "0.25";
-    }
-
-    /**
-     * =========================================================================
-     * 5. 45-MINUTE MICRO-BREAK TIMER
-     * =========================================================================
-     */
-    let microSec = 45 * 60;
-    let microInterval = null;
-
-    function formatMMSS(sec) {
-      const m = String(Math.floor(Math.max(0, sec) / 60)).padStart(2, "0");
-      const s = String(Math.max(0, sec) % 60).padStart(2, "0");
-      return `${m}:${s}`;
+      if (state.soundOn) playChime();
     }
 
     function updateMicroDisplay() {
-      const disp = document.getElementById("micro-display");
-      if (disp) disp.textContent = formatMMSS(microSec);
+      const m = String(Math.floor(microSec / 60)).padStart(2, "0");
+      const s = String(microSec % 60).padStart(2, "0");
+      document.getElementById("micro-display").textContent = `${m}:${s}`;
+      const progressRatio = Math.max(0, Math.min(1, microSec / TOTAL_MICRO_SEC));
+      const offset = ARC_CIRCUMFERENCE * (1 - progressRatio);
+      document.getElementById("micro-arc-circle").style.strokeDashoffset = String(offset);
     }
 
     function toggleMicroTimer() {
+      haptic();
+      const L = t();
       const btn = document.getElementById("micro-toggle");
       if (microInterval) {
         clearInterval(microInterval);
         microInterval = null;
-        if (btn) btn.textContent = "Başlat";
+        btn.textContent = L.start;
       } else {
-        if ("Notification" in window && Notification.permission === "default") {
-          Notification.requestPermission().catch(() => {});
-        }
-        if (btn) btn.textContent = "Durdur";
+        btn.textContent = L.pause;
         microInterval = setInterval(() => {
           if (microSec > 0) {
             microSec--;
@@ -1700,292 +1886,174 @@
           } else {
             clearInterval(microInterval);
             microInterval = null;
-            microSec = 45 * 60;
-            updateMicroDisplay();
-            if (btn) btn.textContent = "Başlat";
+            btn.textContent = t().start;
             playChime();
-            showToast("⏱ 45 dakika doldu! Ayağa kalkıp 3 tekrar Chin Tuck ve göğüs esnetmesi yap.");
-            scheduleCapacitorNotification("45 Dakika Doldu!", "Kısa bir mola verip omurganı nötr eksene hizala.");
+            showToast(t().microAlert);
           }
         }, 1000);
       }
     }
 
     function resetMicroTimer() {
+      haptic();
       clearInterval(microInterval);
       microInterval = null;
-      microSec = 45 * 60;
+      microSec = TOTAL_MICRO_SEC;
       updateMicroDisplay();
-      const btn = document.getElementById("micro-toggle");
-      if (btn) btn.textContent = "Başlat";
+      document.getElementById("micro-toggle").textContent = t().start;
     }
 
-    /**
-     * =========================================================================
-     * 6. TAB NAVIGATION & PLAYER STATE
-     * =========================================================================
-     */
-    let activeTabName = "today";
-    let activeRoutineId = ROUTINES[0].id;
-    let exIdx = 0;
-    let stepIdx = 0;
-    let exClockSec = 90;
-    let exClockInterval = null;
-    let autoPlayInterval = null;
-    let calViewDate = new Date();
+    function renderRoutinesTab(animate = false) {
+      const stageA = document.getElementById("routines-stage-a");
+      const stageB = document.getElementById("routines-stage-b");
 
-    function stopPlayerTimers() {
-      if (exClockInterval) {
-        clearInterval(exClockInterval);
-        exClockInterval = null;
-      }
-      if (autoPlayInterval) {
-        clearInterval(autoPlayInterval);
-        autoPlayInterval = null;
+      if (routinesStage === "picker") {
+        stageA.classList.remove("hidden");
+        stageB.classList.add("hidden");
+        renderSingleStageSwitcher(animate);
+      } else {
+        stageA.classList.add("hidden");
+        stageB.classList.remove("hidden");
+        renderRoutinePlayer(animate);
       }
     }
 
-    function switchTab(tabName) {
-      activeTabName = tabName;
-      ["today", "routines", "progress"].forEach(name => {
-        const sec = document.getElementById("tab-" + name);
-        if (sec) sec.classList.toggle("hidden", name !== tabName);
-      });
-      document.querySelectorAll(".nav-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.nav === tabName);
-      });
-      const phaseBadge = document.getElementById("header-phase-badge");
-      if (phaseBadge) phaseBadge.textContent = getActiveRoadmapWeek().badge;
-      syncSoundUI();
-
-      if (tabName === "today") renderToday();
-      if (tabName === "routines") renderRoutine();
-      if (tabName === "progress") renderProgress();
-    }
-
-    function openExerciseAt(routineId, index) {
-      stopPlayerTimers();
-      activeRoutineId = routineId;
-      exIdx = index;
-      stepIdx = 0;
-      switchTab("routines");
-    }
-
-    function startRoutineFlow(routineId) {
-      stopPlayerTimers();
+    function selectFocusTab(routineId) {
+      if (activeRoutineId === routineId) return;
+      haptic();
       activeRoutineId = routineId;
       exIdx = 0;
       stepIdx = 0;
-      switchTab("routines");
-      startAutoPlay();
+      renderSingleStageSwitcher(true);
     }
 
-    /**
-     * =========================================================================
-     * 7. TAB 1: "BUGÜN" RENDERER
-     * =========================================================================
-     */
-    function renderToday() {
-      const todayISO = getTodayISO();
-      const doneHabits = state.habits.filter(h => h.done).length;
-      const routineDone = state.completedDates.includes(todayISO) ? 1 : 0;
-      const doneCount = doneHabits + routineDone;
-      const pct = Math.round((doneCount / 4) * 100);
+    function renderSingleStageSwitcher(animate = false) {
+      const L = t();
+      document.querySelectorAll(".focus-tag-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.focus === activeRoutineId);
+      });
 
-      document.getElementById("ring-pct").textContent = `%${pct}`;
-      document.getElementById("daily-score").textContent = `${doneCount} / 4`;
-      const circumference = 175.93;
-      document.getElementById("ring-circle").style.strokeDashoffset = (circumference - (circumference * pct) / 100).toFixed(2);
+      const routine = L.routines.find(r => r.id === activeRoutineId) || L.routines[0];
+      const stageCanvas = document.getElementById("single-stage-canvas");
 
-      const leftCount = state.habits.filter(h => !h.done).length;
-      document.getElementById("habits-left").textContent = `Kalan: ${leftCount}`;
+      const applyContent = () => {
+        const prevImg = document.getElementById("stage-preview-img");
+        resetImgElement(prevImg, routine.previewImage, routine.title);
 
-      document.getElementById("habits-container").innerHTML = state.habits.map(h => `
-        <button type="button" class="habit-item" onclick="toggleHabit('${h.id}')">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <span class="habit-check ${h.done ? "done" : ""}">${h.done ? "✓" : ""}</span>
-            <span style="font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${h.done ? "text-decoration:line-through; color:var(--ink-secondary);" : ""}">${h.title}</span>
-          </div>
-          <span class="mono muted" style="font-size:12px; margin-left:8px; flex-shrink:0;">${h.time}</span>
-        </button>
-      `).join("");
-    }
+        document.getElementById("stage-meta").textContent = routine.meta;
+        document.getElementById("stage-title").textContent = routine.title;
+        document.getElementById("stage-desc").textContent = routine.summary;
 
-    function toggleHabit(id) {
-      const item = state.habits.find(h => h.id === id);
-      if (item) {
-        item.done = !item.done;
-        persist();
-        if (item.done) playChime();
-        renderToday();
+        document.getElementById("stage-exercise-list").innerHTML = routine.exercises.map((ex, idx) => `
+          <button type="button" class="stage-ex-row" onclick="openExerciseAt('${routine.id}', ${idx})">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="stage-ex-num">${String(idx + 1).padStart(2, "0")}</span>
+              <span style="font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ex.title}</span>
+            </div>
+            <span class="mono muted" style="font-size:11.5px; flex-shrink:0;">${ex.reps} ›</span>
+          </button>
+        `).join("");
+      };
+
+      if (animate) {
+        stageCanvas.classList.add("switching");
+        setTimeout(() => {
+          applyContent();
+          stageCanvas.classList.remove("switching");
+        }, 120);
+      } else {
+        applyContent();
       }
     }
 
-    /**
-     * =========================================================================
-     * 8. TAB 2: "RUTİNLER" RENDERER & AUTO-FLOW PLAYER
-     * =========================================================================
-     */
-    function renderRoutine() {
-      const routine = ROUTINES.find(r => r.id === activeRoutineId) || ROUTINES[0];
+    function renderRoutinePlayer(animateImg = false) {
+      const L = t();
+      const routines = L.routines;
+      const routine = routines.find(r => r.id === activeRoutineId) || routines[0];
       const ex = routine.exercises[exIdx] || routine.exercises[0];
       const step = ex.steps[stepIdx] || ex.steps[0];
 
-      document.getElementById("routine-pills").innerHTML = ROUTINES.map(r => `
-        <button type="button" class="pill ${r.id === routine.id ? "active" : ""}" onclick="selectRoutine('${r.id}')">${r.title}</button>
-      `).join("");
-
-      document.getElementById("exercise-pills").innerHTML = routine.exercises.map((item, i) => `
-        <button type="button" class="ex-chip ${i === exIdx ? "active" : ""}" onclick="selectExercise(${i})">
-          ${String(i + 1).padStart(2, "0")}. ${item.title.split("—")[0].trim()}
-        </button>
-      `).join("");
-
-      document.getElementById("step-pills").innerHTML = ex.steps.map((st, idx) => `
-        <button type="button" class="step-pill ${idx === stepIdx ? "active" : ""}" onclick="selectStep(${idx})">${st.label}</button>
-      `).join("");
-
+      document.getElementById("player-routine-title").textContent = routine.title;
       document.getElementById("ex-counter").textContent = `${String(exIdx + 1).padStart(2, "0")} / ${String(routine.exercises.length).padStart(2, "0")}`;
+
+      document.getElementById("story-segments").innerHTML = ex.steps.map((st, idx) => {
+        const cls = idx === stepIdx ? "active" : (idx < stepIdx ? "passed" : "");
+        return `<button type="button" class="story-seg-btn ${cls}" aria-label="${st.label}" onclick="selectStep(${idx})"><span class="story-seg-bar"></span></button>`;
+      }).join("");
+
+      document.getElementById("step-label-caption").textContent = step.label;
       document.getElementById("ex-target").textContent = ex.target;
       document.getElementById("ex-reps").textContent = ex.reps;
       document.getElementById("ex-title").textContent = ex.title;
-      document.getElementById("step-tag").textContent = step.label;
+
+      const imgEl = document.getElementById("ex-image");
+      if (animateImg) {
+        imgEl.classList.add("fading");
+        setTimeout(() => {
+          resetImgElement(imgEl, ex.image, ex.title);
+          imgEl.classList.remove("fading");
+        }, 100);
+      } else {
+        resetImgElement(imgEl, ex.image, ex.title);
+      }
+
       document.getElementById("step-badge-num").textContent = String(stepIdx);
       document.getElementById("step-desc").textContent = step.text;
       document.getElementById("ex-breath").textContent = ex.breath;
 
-      // Render image with automatic parchment SVG fallback if ./assets/*.png is absent
-      const imgEl = document.getElementById("ex-image");
-      const fallbackSlot = document.getElementById("ex-fallback-slot");
-      imgEl.classList.remove("hidden");
-      fallbackSlot.classList.add("hidden");
-      imgEl.onerror = function () {
-        imgEl.classList.add("hidden");
-        fallbackSlot.innerHTML = buildParchmentFallbackSVG(ex.fallbackKey || "wall_angel");
-        fallbackSlot.classList.remove("hidden");
-      };
-      imgEl.src = ex.image;
-      imgEl.alt = ex.title;
-
-      const autoBtn = document.getElementById("autoplay-btn");
-      if (autoBtn) {
-        autoBtn.textContent = autoPlayInterval ? "⏸ Duraklat" : "▶ Otomatik Akış";
-      }
-
-      if (!exClockInterval) {
-        exClockSec = ex.duration;
-      }
+      clearInterval(exClockInterval);
+      exClockInterval = null;
+      exClockSec = ex.duration;
       renderExClock();
 
       const lastStep = stepIdx === ex.steps.length - 1;
       const lastEx = exIdx === routine.exercises.length - 1;
-      document.getElementById("next-step-btn").textContent = lastStep
-        ? (lastEx ? "Rutini Tamamla ✓" : "Sonraki Hareket ›")
-        : "Sonraki Adım ›";
+      document.getElementById("next-step-btn").textContent = lastStep ? (lastEx ? L.finishRoutine : L.nextExercise) : L.nextStep;
     }
 
-    function selectRoutine(id) {
-      stopPlayerTimers();
-      activeRoutineId = id;
-      exIdx = 0;
-      stepIdx = 0;
-      renderRoutine();
-    }
-
-    function selectExercise(idx) {
-      const wasPlaying = Boolean(autoPlayInterval);
-      stopPlayerTimers();
-      exIdx = idx;
-      stepIdx = 0;
-      renderRoutine();
-      if (wasPlaying) startAutoPlay();
-    }
-
-    function selectStep(idx) {
-      if (autoPlayInterval) {
-        clearInterval(autoPlayInterval);
-        autoPlayInterval = null;
-      }
-      stepIdx = idx;
-      renderRoutine();
-    }
-
-    function startAutoPlay() {
-      if (autoPlayInterval) clearInterval(autoPlayInterval);
-      autoPlayInterval = setInterval(() => {
-        const routine = ROUTINES.find(r => r.id === activeRoutineId) || ROUTINES[0];
-        const ex = routine.exercises[exIdx] || routine.exercises[0];
-        stepIdx = (stepIdx + 1) % ex.steps.length;
-        if (activeTabName === "routines") {
-          renderRoutine();
-        }
-      }, 2500);
-      const autoBtn = document.getElementById("autoplay-btn");
-      if (autoBtn) autoBtn.textContent = "⏸ Duraklat";
-    }
-
-    function toggleAutoPlay() {
-      if (autoPlayInterval) {
-        clearInterval(autoPlayInterval);
-        autoPlayInterval = null;
-        renderRoutine();
-      } else {
-        startAutoPlay();
-      }
-    }
+    function selectStep(idx) { haptic(); stepIdx = idx; renderRoutinePlayer(true); }
 
     function nextStep() {
-      const routine = ROUTINES.find(r => r.id === activeRoutineId) || ROUTINES[0];
-      const ex = routine.exercises[exIdx] || routine.exercises[0];
-      if (stepIdx < ex.steps.length - 1) {
-        stepIdx++;
-        renderRoutine();
-      } else if (exIdx < routine.exercises.length - 1) {
-        if (exClockInterval) {
-          clearInterval(exClockInterval);
-          exClockInterval = null;
-        }
-        exIdx++;
-        stepIdx = 0;
-        renderRoutine();
-      } else {
-        stopPlayerTimers();
-        markTodayDone(true);
-        showToast("✓ Tebrikler! Rutin tamamlandı ve günlük seriye kaydedildi.");
+      haptic();
+      const routine = t().routines.find(r => r.id === activeRoutineId);
+      const ex = routine.exercises[exIdx];
+      if (stepIdx < ex.steps.length - 1) { stepIdx++; renderRoutinePlayer(true); }
+      else if (exIdx < routine.exercises.length - 1) { exIdx++; stepIdx = 0; renderRoutinePlayer(true); }
+      else {
+        clearInterval(exClockInterval);
+        exClockInterval = null;
+        routinesStage = "picker";
+        markTodayDone();
+        showToast(t().routineDoneToast);
         switchTab("today");
       }
     }
 
     function prevStep() {
-      if (stepIdx > 0) {
-        stepIdx--;
-        renderRoutine();
-      } else if (exIdx > 0) {
-        if (exClockInterval) {
-          clearInterval(exClockInterval);
-          exClockInterval = null;
-        }
+      haptic();
+      if (stepIdx > 0) { stepIdx--; renderRoutinePlayer(true); }
+      else if (exIdx > 0) {
         exIdx--;
-        const routine = ROUTINES.find(r => r.id === activeRoutineId) || ROUTINES[0];
+        const routine = t().routines.find(r => r.id === activeRoutineId);
         stepIdx = routine.exercises[exIdx].steps.length - 1;
-        renderRoutine();
+        renderRoutinePlayer(true);
+      } else {
+        returnToRoutinePicker();
       }
     }
 
     function renderExClock() {
-      const btn = document.getElementById("ex-clock-btn");
-      if (btn) {
-        btn.textContent = `${exClockInterval ? "⏸" : "▶"} ${formatMMSS(exClockSec)}`;
-      }
+      const m = String(Math.floor(exClockSec / 60)).padStart(2, "0");
+      const s = String(exClockSec % 60).padStart(2, "0");
+      document.getElementById("ex-clock-btn").textContent = `${m}:${s}`;
     }
 
     function toggleExClock() {
+      haptic();
       if (exClockInterval) {
         clearInterval(exClockInterval);
         exClockInterval = null;
-        renderExClock();
       } else {
-        renderExClock();
         exClockInterval = setInterval(() => {
           if (exClockSec > 0) {
             exClockSec--;
@@ -1994,139 +2062,82 @@
             clearInterval(exClockInterval);
             exClockInterval = null;
             playChime();
-            showToast("⏱ Hareket süresi doldu, sonraki adıma geçebilirsin.");
-            renderExClock();
           }
         }, 1000);
       }
     }
 
-    /**
-     * =========================================================================
-     * 9. TAB 3: "İLERLEME" & 4-WEEK ROADMAP MODAL
-     * =========================================================================
-     */
-    function shiftCalendarMonth(delta) {
-      calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
+    function markTodayDone() {
+      haptic();
+      if (!state.completedDates.includes(TODAY_ISO)) { state.completedDates.push(TODAY_ISO); persist(); }
+      playChime();
       renderProgress();
+      renderToday();
     }
 
     function toggleDate(iso) {
-      if (state.completedDates.includes(iso)) {
-        state.completedDates = state.completedDates.filter(d => d !== iso);
-      } else {
-        state.completedDates.push(iso);
-        playChime();
-      }
+      haptic();
+      if (state.completedDates.includes(iso)) state.completedDates = state.completedDates.filter(d => d !== iso);
+      else state.completedDates.push(iso);
       persist();
-      const phaseBadge = document.getElementById("header-phase-badge");
-      if (phaseBadge) phaseBadge.textContent = getActiveRoadmapWeek().badge;
       renderProgress();
       renderToday();
-    }
-
-    function markTodayDone(forceAdd = false) {
-      const todayISO = getTodayISO();
-      if (!state.completedDates.includes(todayISO)) {
-        state.completedDates.push(todayISO);
-        persist();
-        playChime();
-      } else if (!forceAdd) {
-        state.completedDates = state.completedDates.filter(d => d !== todayISO);
-        persist();
-      }
-      const phaseBadge = document.getElementById("header-phase-badge");
-      if (phaseBadge) phaseBadge.textContent = getActiveRoadmapWeek().badge;
-      renderProgress();
-      renderToday();
-    }
-
-    function toggleTodayDone() {
-      const todayISO = getTodayISO();
-      const wasDone = state.completedDates.includes(todayISO);
-      markTodayDone(false);
-      showToast(wasDone ? "Bugünkü tamamlanma işareti kaldırıldı." : "✓ Bugün tamamlandı olarak işaretlendi!");
     }
 
     function renderProgress() {
-      const y = calViewDate.getFullYear();
-      const m = calViewDate.getMonth();
-      const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-      document.getElementById("cal-title").textContent = `${months[m]} ${y}`;
+      const L = t();
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      document.getElementById("cal-title").textContent = `${L.months[m]} ${y}`;
 
       const startOffset = (new Date(y, m, 1).getDay() + 6) % 7;
       const totalDays = new Date(y, m + 1, 0).getDate();
-      const todayISO = getTodayISO();
       let cells = "";
 
-      for (let i = 0; i < startOffset; i++) {
-        cells += `<div class="cal-day-wrap"></div>`;
-      }
+      for (let i = 0; i < startOffset; i++) cells += `<div class="cal-day-wrap"></div>`;
       for (let d = 1; d <= totalDays; d++) {
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const done = state.completedDates.includes(iso);
-        const isToday = iso === todayISO;
-        const cls = `cal-day ${done ? "done" : ""} ${isToday ? "today" : ""}`;
+        const isToday = iso === TODAY_ISO;
+        const cls = done ? "cal-day done" : (isToday ? "cal-day today" : "cal-day");
         cells += `<div class="cal-day-wrap"><button type="button" class="${cls}" onclick="toggleDate('${iso}')">${d}</button></div>`;
       }
       document.getElementById("cal-grid").innerHTML = cells;
 
       const prefix = `${y}-${String(m + 1).padStart(2, "0")}`;
       const monthCount = state.completedDates.filter(d => d.startsWith(prefix)).length;
-      const monthPct = Math.round((monthCount / totalDays) * 100);
-      document.getElementById("month-done-val").textContent = `${monthCount} Gün (%${monthPct})`;
-      document.getElementById("streak-val").textContent = String(getStreakCount());
-
-      const activeWeek = getActiveRoadmapWeek();
-      document.getElementById("roadmap-summary-list").innerHTML = ROADMAP_WEEKS.slice(0, 3).map(w => {
-        const isCurrent = w.week === activeWeek.week;
-        return `
-          <div class="milestone-box ${isCurrent ? "active" : ""}">
-            <div class="row-between">
-              <span style="font-size:13.5px; font-weight:700; color:${isCurrent ? "var(--sage-primary)" : "var(--ink-primary)"};">${w.title}</span>
-              ${isCurrent ? `<span style="font-size:11px; font-weight:700; color:var(--sage-primary);">Aktif</span>` : ""}
-            </div>
-            <p class="muted" style="font-size:13px; margin-top:2px;">${w.desc}</p>
-          </div>
-        `;
-      }).join("");
-
-      const markBtn = document.getElementById("mark-today-btn");
-      if (markBtn) {
-        const isTodayDone = state.completedDates.includes(todayISO);
-        markBtn.textContent = isTodayDone ? "✓ Bugün Tamamlandı (Geri Al)" : "Bugünü Tamamlandı İşaretle";
-      }
+      document.getElementById("month-done-val").textContent = `${monthCount} ${L.dayUnit}`;
+      document.getElementById("streak-val").textContent = String(monthCount);
     }
 
-    function openRoadmapModal() {
-      const activeWeek = getActiveRoadmapWeek();
-      const list = document.getElementById("roadmap-modal-list");
-      list.innerHTML = ROADMAP_WEEKS.map(w => {
-        const isCurrent = w.week === activeWeek.week;
-        return `
-          <div class="milestone-box ${isCurrent ? "active" : ""}">
-            <div class="row-between" style="margin-bottom:4px;">
-              <span class="eyebrow">${w.badge}</span>
-              ${isCurrent ? `<span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--sage-primary); color:#FFFFFF;">Aktif Aşama</span>` : ""}
-            </div>
-            <div style="font-size:14.5px; font-weight:700; color:var(--ink-primary);">${w.title}</div>
-            <p class="muted" style="font-size:13px; margin-top:3px;">${w.desc}</p>
-            <p style="font-size:12px; font-weight:600; color:var(--sage-primary); margin-top:6px;">${w.criteria}</p>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("roadmap-modal").classList.remove("hidden");
-    }
+    /* Touch Swipe Support on Upper Illustration Stage */
+    (function bindUpperStageSwipe() {
+      const stage = document.getElementById("upper-stage");
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
 
-    function closeRoadmapModal() {
-      document.getElementById("roadmap-modal").classList.add("hidden");
-    }
+      stage.addEventListener("touchend", e => {
+        if (!startX) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = 0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextStep();
+          else prevStep();
+        }
+      }, { passive: true });
+    })();
 
-    // Boot Application
-    window.addEventListener("DOMContentLoaded", () => {
-      switchTab("today");
-    });
+    applyStaticLanguage();
+    updateMicroDisplay();
+    renderToday();
   </script>
 </body>
 </html>
-
